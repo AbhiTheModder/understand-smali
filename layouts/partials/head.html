@@ -1,11 +1,125 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  {{/* Title: avoid redundant "site | site" on homepage */}}
+  {{ if .IsHome }}
+  <title>{{ .Site.Title }} — Learn Smali & Dalvik Bytecode Reverse Engineering</title>
+  {{ else }}
   <title>{{ .Title }} | {{ .Site.Title }}</title>
-  <meta name="description" content="{{ with .Description }}{{ . }}{{ else }}{{ .Site.Params.description }}{{ end }}" />
+  {{ end }}
+
+  {{/* Description */}}
+  {{ $description := .Description | default .Site.Params.description }}
+  <meta name="description" content="{{ $description }}" />
+  <meta name="author" content="{{ .Site.Params.author }}" />
+
+  {{/* Canonical URL */}}
+  <link rel="canonical" href="{{ .Permalink }}" />
+
+  {{/* Open Graph */}}
+  <meta property="og:type" content="{{ if .IsPage }}article{{ else }}website{{ end }}" />
+  <meta property="og:title" content="{{ if .IsHome }}{{ .Site.Title }} — Learn Smali & Dalvik Bytecode{{ else }}{{ .Title }} | {{ .Site.Title }}{{ end }}" />
+  <meta property="og:description" content="{{ $description }}" />
+  <meta property="og:url" content="{{ .Permalink }}" />
+  <meta property="og:site_name" content="{{ .Site.Title }}" />
+  <meta property="og:image" content="{{ .Site.Params.og_image | absURL }}" />
+  <meta property="og:locale" content="en_US" />
+  {{ if .IsPage }}
+  {{ with .PublishDate }}<meta property="article:published_time" content="{{ .Format "2006-01-02T15:04:05Z07:00" }}" />{{ end }}
+  {{ with .Lastmod }}<meta property="article:modified_time" content="{{ .Format "2006-01-02T15:04:05Z07:00" }}" />{{ end }}
+  {{ end }}
+
+  {{/* Twitter Card */}}
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="{{ if .IsHome }}{{ .Site.Title }}{{ else }}{{ .Title }} | {{ .Site.Title }}{{ end }}" />
+  <meta name="twitter:description" content="{{ $description }}" />
+  <meta name="twitter:image" content="{{ .Site.Params.og_image | absURL }}" />
+
+  {{/* RSS / Atom feed discovery */}}
+  <link rel="alternate" type="application/rss+xml" title="{{ .Site.Title }}" href="{{ "index.xml" | absURL }}" />
+
+  {{/* Favicon & styles */}}
   <link rel="icon" type="image/svg+xml" href="/java.svg" />
   <link rel="stylesheet" type="text/css" href="/css/reset.css" />
   <link rel="stylesheet" type="text/css" href="/css/app.css" />
   <link rel="stylesheet" type="text/css" href="/css/syntax.css" />
+
+  {{/* JSON-LD Structured Data */}}
+  {{ if .IsHome }}
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "{{ .Site.BaseURL }}#website",
+        "url": "{{ .Site.BaseURL }}",
+        "name": "{{ .Site.Title }}",
+        "description": "{{ .Site.Params.description }}",
+        "inLanguage": "en",
+        "publisher": { "@id": "{{ .Site.BaseURL }}#organization" },
+        "potentialAction": {
+          "@type": "SearchAction",
+          "target": "{{ .Site.BaseURL }}opcodes/?q={search_term_string}",
+          "query-input": "required name=search_term_string"
+        }
+      },
+      {
+        "@type": "Organization",
+        "@id": "{{ .Site.BaseURL }}#organization",
+        "name": "understand-smali",
+        "url": "{{ .Site.BaseURL }}",
+        "logo": "{{ .Site.Params.og_image | absURL }}",
+        "description": "{{ .Site.Params.description }}",
+        "founder": {
+          "@type": "Person",
+          "name": "{{ .Site.Params.author }}",
+          "url": "https://github.com/AbhiTheModder"
+        },
+        "sameAs": [
+          "https://github.com/AbhiTheModder/understand-smali",
+          "https://github.com/AbhiTheModder",
+          "https://t.me/AbhiTheM0dder"
+        ],
+        "contactPoint": {
+          "@type": "ContactPoint",
+          "url": "https://t.me/AbhiTheM0dder",
+          "contactType": "support"
+        }
+      }
+    ]
+  }
+  </script>
+  {{ else }}
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "{{ .Title }}",
+    "description": "{{ $description }}",
+    "url": "{{ .Permalink }}",
+    "mainEntityOfPage": "{{ .Permalink }}",
+    "author": {
+      "@type": "Person",
+      "name": "{{ .Site.Params.author }}",
+      "url": "https://github.com/AbhiTheModder"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "{{ .Site.Title }}",
+      "url": "{{ .Site.BaseURL }}",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "{{ .Site.Params.og_image | absURL }}"
+      }
+    },
+    {{ with .PublishDate }}"datePublished": "{{ .Format "2006-01-02" }}",{{ end }}
+    {{ with .Lastmod }}"dateModified": "{{ .Format "2006-01-02" }}",{{ end }}
+    "inLanguage": "en"
+  }
+  </script>
+  {{ end }}
+
   <script defer src="https://chirpy.dev/bootstrapper.js" data-chirpy-domain="smali.pages.dev"></script>
 </head>

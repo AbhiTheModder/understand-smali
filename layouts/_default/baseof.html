@@ -2,10 +2,11 @@
 <html lang="en">
   {{ partial "head.html" . }}
   <body>
+    <a href="#main-content" class="skip-link" style="position:absolute;left:-9999px;top:0;background:#fff;padding:8px;z-index:999;" onfocus="this.style.left='0'" onblur="this.style.left='-9999px'">Skip to content</a>
     {{ partial "header.html" . }}
-    <div class="page">
+    <main id="main-content" class="page">
       {{ block "main" . }}{{ end }}
-    </div>
+    </main>
     {{ partial "footer.html" . }}
     <script src="/js/clipboard.js"></script>
   </body>

@@ -1,0 +1,46 @@
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is smali?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Smali is the human-readable assembly-like representation of Dalvik bytecode, the instruction set used by the Android Runtime (ART) and the legacy Dalvik Virtual Machine. Every Android app (APK) contains Dalvik bytecode in classes.dex files, and tools like apktool can disassemble it into smali code that humans can read and modify."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is Dalvik bytecode?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Dalvik bytecode is the low-level instruction set executed by the Android Runtime. Unlike Java bytecode which is stack-based, Dalvik bytecode is register-based. It consists of 256 opcodes (0x00-0xFF) covering move operations, arithmetic, field access, method invocation, and control flow."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I start learning smali reverse engineering?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Start with the 7-day course on understand-smali. Day 1 introduces what smali is, days 2-4 cover registers and basic instructions, day 5 shows real code examples, and days 6-7 give you hands-on crackme challenges and array operations. No prior reverse engineering experience is needed."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What tools do I need for smali analysis?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The most common tools are apktool (for disassembling/reassembling APKs to smali), baksmali/smali (the underlying assembler/disassembler), and a text editor or IDE. For dynamic analysis, tools like Frida and jadx are commonly used alongside smali static analysis."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is understand-smali free and open source?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. understand-smali is completely free and open source. The source code and content are available on GitHub at github.com/AbhiTheModder/understand-smali, and contributions are welcome."
+      }
+    }
+  ]
+}

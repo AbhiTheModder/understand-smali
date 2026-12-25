@@ -6,4 +6,70 @@
     <a href="/about/" class="dive-in-btn">Dive In!</a>
   </p>
 </header>
+
+<section class="home-intro">
+  <p>
+    <strong>understand-smali</strong> is a free, open-source wiki that teaches you how to read,
+    understand, and reverse engineer <strong>smali</strong> code — the human-readable representation
+    of <strong>Dalvik bytecode</strong> used by every Android application. Whether you are a complete
+    beginner curious about how Android apps work under the hood, or a security researcher analyzing
+    APK files, this wiki walks you through the fundamentals step by step.
+  </p>
+</section>
+
+<section class="home-what-you-learn">
+  <h2>What You Will Learn</h2>
+  <p>
+    The wiki is organized into a structured 7-day course that takes you from zero knowledge to
+    reading real smali code confidently. Each day builds on the previous one with hands-on examples
+    and practice crackme challenges.
+  </p>
+
+  <h3>Day 1–2: Smali Basics &amp; Registers</h3>
+  <p>
+    Understand what smali is, how it maps to Dalvik bytecode, and how the Dalvik Virtual Machine
+    uses registers instead of a stack. Learn the difference between local registers
+    (<code>v0</code>, <code>v1</code>…) and parameter registers (<code>p0</code>, <code>p1</code>…).
+  </p>
+
+  <h3>Day 3–5: Instructions, Fields &amp; Examples</h3>
+  <p>
+    Master the Dalvik instruction set — move operations, arithmetic, array handling, field access
+    (iget/iput/sget/sput), and method invocation (invoke-virtual, invoke-static, invoke-direct).
+    Study real-world code examples that show how common Java patterns compile to smali.
+  </p>
+
+  <h3>Day 6–7: Crackmes &amp; Arrays</h3>
+  <p>
+    Apply your knowledge by solving progressive crackme challenges — practice modifying smali code
+    to bypass license checks and unlock hidden functionality. Learn how arrays are created, filled,
+    and accessed at the bytecode level.
+  </p>
+</section>
+
+<section class="home-opcodes">
+  <h2>Dalvik Opcode Reference</h2>
+  <p>
+    The wiki includes a complete reference of all <strong>256 Dalvik bytecode opcodes</strong>,
+    from <code>0x00</code> (nop) to <code>0xFF</code> (const-method-type). Each opcode entry documents
+    its hex value, instruction format, syntax, arguments, and a practical example — including the
+    modern DEX 038+ opcodes like <code>invoke-polymorphic</code> and <code>const-method-handle</code>,
+    plus legacy ODEX optimized opcodes.
+  </p>
+  <p>
+    <a href="/opcodes/">Browse the full opcode reference →</a>
+  </p>
+</section>
+
+<section class="home-resources">
+  <h2>Resources &amp; Research Papers</h2>
+  <p>
+    Curated academic papers on Dalvik bytecode static analysis, Android code protection via
+    obfuscation, and reflection in Android — linked from the wiki for deeper reading.
+    The project is maintained by
+    <a href="https://github.com/AbhiTheModder" target="_blank" rel="noopener">AbhiTheModder</a>
+    and open to contributions on
+    <a href="https://github.com/AbhiTheModder/understand-smali" target="_blank" rel="noopener">GitHub</a>.
+  </p>
+</section>
 {{ end }}

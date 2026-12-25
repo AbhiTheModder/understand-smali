@@ -1,0 +1,31 @@
+# understand-smali
+
+> A free, open-source wiki for beginners in reverse engineering who want to understand smali — the human-readable form of Dalvik bytecode used by every Android app.
+
+understand-smali teaches you to read, understand, and modify smali code through a structured 7-day course with hands-on examples and crackme challenges. It also includes a complete reference of all 256 Dalvik bytecode opcodes.
+
+## Course (7-day structured curriculum)
+
+- [Day 1: What is Smali?](https://smali.pages.dev/days/1-smali/)
+- [Day 2: Smali Basics](https://smali.pages.dev/days/2-basics/)
+- [Day 3: Local Registers](https://smali.pages.dev/days/3-registers-local/)
+- [Day 4: Parameter Registers](https://smali.pages.dev/days/4-registers-param/)
+- [Day 5: Code Examples](https://smali.pages.dev/days/5-examples/)
+- [Day 6: Crackme Challenges](https://smali.pages.dev/days/6-crackmes/)
+- [Day 7: Arrays](https://smali.pages.dev/days/7-arrays/)
+
+## Reference
+
+- [Contents](https://smali.pages.dev/contents/): Full table of contents
+- [Opcodes](https://smali.pages.dev/opcodes/): Complete Dalvik opcode reference (0x00–0xFF)
+- [Instructions](https://smali.pages.dev/instructions/): Detailed instruction guides
+- [About](https://smali.pages.dev/about/): About the project and author
+- [Disclaimer](https://smali.pages.dev/disclaimer/): Legal disclaimer
+
+## Author
+
+Maintained by AbhiTheModder — https://github.com/AbhiTheModder
+
+## License & Source
+
+Open source on GitHub: https://github.com/AbhiTheModder/understand-smali

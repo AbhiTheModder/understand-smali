@@ -1,11 +1,26 @@
 baseURL = "https://smali.pages.dev"
 locale = "en-us"
 title = "understand-smali"
-copyright = "© AbhiTheModder 2024"
+copyright = "© AbhiTheModder"
+
+[author]
+name = "AbhiTheModder"
+url = "https://github.com/AbhiTheModder"
 
 [params]
 description = "A wiki for beginners in reverse engineering who want to understand smali"
 favicon = "/java.svg"
+author = "AbhiTheModder"
+github = "https://github.com/AbhiTheModder/understand-smali"
+telegram = "https://t.me/AbhiTheM0dder"
+og_image = "/images/understand_smali.png"
+
+[sitemap]
+changefreq = "weekly"
+priority = 0.5
+
+[outputs]
+home = ["HTML", "RSS"]
 
 [[menu.main]]
 name = "Contents"

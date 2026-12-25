@@ -1,0 +1,18 @@
+{
+  "name": "understand-smali",
+  "url": "https://smali.pages.dev",
+  "description": "A free, open-source wiki for beginners in reverse engineering who want to understand smali — the human-readable form of Dalvik bytecode used by every Android app. Features a structured 7-day course and a complete reference of all 256 Dalvik bytecode opcodes.",
+  "author": {
+    "name": "AbhiTheModder",
+    "url": "https://github.com/AbhiTheModder"
+  },
+  "license": "Open source",
+  "source": "https://github.com/AbhiTheModder/understand-smali",
+  "topics": ["smali", "dalvik", "android", "reverse-engineering", "bytecode", "apk"],
+  "key_pages": [
+    { "url": "https://smali.pages.dev/contents/", "title": "Contents" },
+    { "url": "https://smali.pages.dev/opcodes/", "title": "Dalvik Opcode Reference" },
+    { "url": "https://smali.pages.dev/about/", "title": "About" },
+    { "url": "https://smali.pages.dev/days/1-smali/", "title": "Day 1: What is Smali?" }
+  ]
+}
