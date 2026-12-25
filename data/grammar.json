@@ -61,8 +61,8 @@
     "short_desc": "Move the contents of one register-pair to another.",
     "long_desc": "Move the value of the (vB, vB+1) register-pair to the (vA, vA+1) register-pair. Both register-pairs is in the first 16 register range (0-15).",
     "note": "It is legal to move from vN to either vN-1 or vN+1, so implementations must arrange for both halves of a register-pair to be read before anything is written.",
-    "example": "",
-    "example_desc": ""
+    "example": "0410 - move-wide v0, v1",
+    "example_desc": "Moves the 64-bit value from register-pair (v1, v2) to register-pair (v0, v1)."
   },
   {
     "opcode": "05",
@@ -82,13 +82,13 @@
     "name": "move-wide/16",
     "format": "\u00d8\u00d8|op AAAA BBBB",
     "format_id": "32x",
-    "syntax": "move-wide/from16 vAAAA, vBBBB",
+    "syntax": "move-wide/16 vAAAA, vBBBB",
     "args_info": "A: destination register-pair (16 bits), B: source register-pair (16 bits)",
     "short_desc": "Move the contents of one register-pair to another.",
     "long_desc": "Move the value of the (vBBBB, vBBBB+1) register-pair to the (vAAAA, vAAAA+1) register-pair. Both register-pairs is in the first 64k register range (0-65535) & 16 bits.",
     "note": "It is legal to move from vN to either vN-1 or vN+1, so implementations must arrange for both halves of a register-pair to be read before anything is written.",
-    "example": "",
-    "example_desc": ""
+    "example": "060001000200 - move-wide/16 v256, v512",
+    "example_desc": "Moves the 64-bit value from register-pair (v512, v513) to register-pair (v256, v257)."
   },
   {
     "opcode": "07",
@@ -126,8 +126,8 @@
     "short_desc": "Move the contents of one object-bearing register to another.",
     "long_desc": "Move the value of register vBBBB to register vAAAA. Both registers is in the first 64k register range (0-65535) & 16 bits.",
     "note": "",
-    "example": "",
-    "example_desc": ""
+    "example": "090001000200 - move-object/16 v256, v512",
+    "example_desc": "Moves the object reference from v512 to v256."
   },
   {
     "opcode": "0A",
@@ -438,8 +438,8 @@
     "short_desc": "Store the length of the indicated array.",
     "long_desc": "Stores the length of the array referenced by vB into vA.",
     "note": "The array must be a valid array object.",
-    "example": "",
-    "example_desc": ""
+    "example": "2110 - array-length v0, v1",
+    "example_desc": "Stores the length of the array referenced by v1 into v0."
   },
   {
     "opcode": "22",
@@ -451,8 +451,8 @@
     "short_desc": "Construct a new instance of the indicated type.",
     "long_desc": "Creates a new instance of the type specified by type@BBBB and stores a reference to it in vAA.",
     "note": " The type must refer to a non-array class.",
-    "example": "",
-    "example_desc": ""
+    "example": "2200 0100 - new-instance v0, type@0001",
+    "example_desc": "Creates a new instance of the type at index 0x0001 and stores the reference in v0."
   },
   {
     "opcode": "23",
@@ -464,8 +464,8 @@
     "short_desc": "Construct a new array of the indicated type and size.",
     "long_desc": "Creates a new array of the type specified by type@CCCC with the size specified by vB. The reference to the new array is stored in vA.",
     "note": "The type must be an array type.",
-    "example": "",
-    "example_desc": ""
+    "example": "2310 0200 - new-array v0, v1, type@0002",
+    "example_desc": "Creates a new array of type@0002 with size from v1 and stores the reference in v0."
   },
   {
     "opcode": "24",
@@ -477,8 +477,8 @@
     "short_desc": "Construct an array of the given type and size, filling it with the supplied contents.",
     "long_desc": "Creates a new array of the type specified by type@BBBB and fills it with the values from the specified registers. The constructed instance is stored as a result and must be moved to a register with an immediately subsequent `move-result-object` instruction.",
     "note": "The type must be an array type, and the array's contents must be single-word (no arrays of long or double, but reference types are acceptable).",
-    "example": "",
-    "example_desc": ""
+    "example": "2435 0300 1000 - filled-new-array {v0, v1}, type@0003",
+    "example_desc": "Creates a new array of type@0003 filled with values from v0 and v1."
   },
   {
     "opcode": "25",
@@ -490,8 +490,8 @@
     "short_desc": "Construct an array of the given type and size, filling it with the supplied contents.",
     "long_desc": "Creates a new array of the type specified by type@BBBB and fills it with the values from the specified range of registers. The constructed instance is stored as a result and must be moved to a register with an immediately subsequent `move-result-object` instruction.",
     "note": "The type must be an array type, and the array's contents must be single-word (no arrays of long or double, but reference types are acceptable).",
-    "example": "",
-    "example_desc": ""
+    "example": "2502 0300 0000 - filled-new-array/range {v0 .. v1}, type@0003",
+    "example_desc": "Creates a new array of type@0003 filled with values from registers v0 through v1."
   },
   {
     "opcode": "26",
@@ -503,8 +503,8 @@
     "short_desc": "Fill the given array with the indicated data.",
     "long_desc": "Fills the array referenced by vAA with the data specified by the table data pseudo-instruction at the offset +BBBBBBBB.",
     "note": "The array must be an array of primitives, and the data table must match the array's type and size.",
-    "example": "",
-    "example_desc": ""
+    "example": "2600 0000 0100 - fill-array-data v0, +0x00010000",
+    "example_desc": "Fills the array referenced by v0 with data from the payload at offset 0x00010000."
   },
   {
     "opcode": "27",
@@ -516,8 +516,8 @@
     "short_desc": "Throw the indicated exception.",
     "long_desc": "Throws the exception object referenced by vAA. This instruction must be followed by an appropriate exception handler.",
     "note": "",
-    "example": "",
-    "example_desc": ""
+    "example": "2700 - throw v0",
+    "example_desc": "Throws the exception object referenced by v0."
   },
   {
     "opcode": "28",
@@ -542,8 +542,8 @@
     "short_desc": "Unconditionally jump to the indicated instruction.",
     "long_desc": "Jumps to the instruction at the offset specified by +AAAA. The branch offset must not be 0.",
     "note": "",
-    "example": "",
-    "example_desc": ""
+    "example": "2900 0001 - goto/16 +0x0100",
+    "example_desc": "Unconditionally jumps to the instruction at offset +0x0100."
   },
   {
     "opcode": "2A",
@@ -555,8 +555,8 @@
     "short_desc": "Unconditionally jump to the indicated instruction.",
     "long_desc": "Jumps to the instruction at the offset specified by +AAAAAAAA. The branch offset must not be 0.",
     "note": "",
-    "example": "",
-    "example_desc": ""
+    "example": "2A00 0000 0100 0000 - goto/32 +0x00010000",
+    "example_desc": "Unconditionally jumps to the instruction at offset +0x00010000."
   },
   {
     "opcode": "2B",
@@ -568,8 +568,8 @@
     "short_desc": "Jump based on the value in the given register using a table of offsets.",
     "long_desc": "Jumps to a new instruction based on the value in vAA, using a table of offsets corresponding to each value in a particular integral range. If there is no match, execution continues with the next instruction.",
     "note": "",
-    "example": "",
-    "example_desc": ""
+    "example": "2B00 0000 0100 - packed-switch v0, +0x00010000",
+    "example_desc": "Jumps based on the value in v0 using a packed switch table at offset 0x00010000."
   },
   {
     "opcode": "2C",
@@ -581,8 +581,8 @@
     "short_desc": "Jump based on the value in the given register using an ordered table of value-offset pairs.",
     "long_desc": "Jumps to a new instruction based on the value in vAA, using an ordered table of value-offset pairs. If there is no match, execution continues with the next instruction.",
     "note": "",
-    "example": "",
-    "example_desc": ""
+    "example": "2C00 0000 0100 - sparse-switch v0, +0x00010000",
+    "example_desc": "Jumps based on the value in v0 using a sparse switch table at offset 0x00010000."
   },
   {
     "opcode": "2D",
@@ -594,8 +594,8 @@
     "short_desc": "Compare two float values with less-than bias.",
     "long_desc": "Compares the float values in vBB and vCC. If vBB == vCC, 0 is stored in vAA. If vBB > vCC, 1 is stored. If vBB < vCC or either value is NaN, -1 is stored.",
     "note": "This instruction has a less-than bias for NaN comparisons.",
-    "example": "",
-    "example_desc": ""
+    "example": "2D00 0102 - cmpl-float v0, v1, v2",
+    "example_desc": "Compares floats in v1 and v2 with less-than bias, stores result in v0."
   },
   {
     "opcode": "2E",
@@ -607,8 +607,8 @@
     "short_desc": "Compare two float values with greater-than bias.",
     "long_desc": "Compares the float values in vBB and vCC. If vBB == vCC, 0 is stored in vAA. If vBB > vCC or either value is NaN, 1 is stored. If vBB < vCC, -1 is stored.",
     "note": "This instruction has a greater-than bias for NaN comparisons.",
-    "example": "",
-    "example_desc": ""
+    "example": "2E00 0102 - cmpg-float v0, v1, v2",
+    "example_desc": "Compares floats in v1 and v2 with greater-than bias, stores result in v0."
   },
   {
     "opcode": "2F",
@@ -620,8 +620,8 @@
     "short_desc": "Compare two double values with less-than bias.",
     "long_desc": "Compares the double values in vBB,vBB+1 and vCC,vCC+1. If vBB == vCC, 0 is stored in vAA. If vBB > vCC, 1 is stored. If vBB < vCC or either value is NaN, -1 is stored.",
     "note": "This instruction has a less-than bias for NaN comparisons.",
-    "example": "",
-    "example_desc": ""
+    "example": "2F00 0102 - cmpl-double v0, v1, v2",
+    "example_desc": "Compares doubles in (v1,v2) and (v3,v4) with less-than bias, stores result in v0."
   },
   {
     "opcode": "30",
@@ -633,8 +633,8 @@
     "short_desc": "Compare two double values with greater-than bias.",
     "long_desc": "Compares the double values in vBB,vBB+1 and vCC,vCC+1. If vBB == vCC, 0 is stored in vAA. If vBB > vCC or either value is NaN, 1 is stored. If vBB < vCC, -1 is stored.",
     "note": "This instruction has a greater-than bias for NaN comparisons.",
-    "example": "",
-    "example_desc": ""
+    "example": "3000 0102 - cmpg-double v0, v1, v2",
+    "example_desc": "Compares doubles in (v1,v2) and (v3,v4) with greater-than bias, stores result in v0."
   },
   {
     "opcode": "31",
@@ -646,8 +646,8 @@
     "short_desc": "Compare two long values.",
     "long_desc": "Compares the long values in vBB,vBB+1 and vCC,vCC+1. If vBB == vCC, 0 is stored in vAA. If vBB > vCC, 1 is stored. If vBB < vCC, -1 is stored.",
     "note": "",
-    "example": "",
-    "example_desc": ""
+    "example": "3100 0102 - cmp-long v0, v1, v2",
+    "example_desc": "Compares longs in (v1,v2) and (v3,v4), stores result in v0."
   },
   {
     "opcode": "32",
@@ -659,8 +659,8 @@
     "short_desc": "Branch if two registers are equal.",
     "long_desc": "Branches to the instruction at the offset +CCCC if the values in vA and vB are equal. Otherwise, execution continues with the next instruction.",
     "note": "The branch offset must not be 0.",
-    "example": "",
-    "example_desc": ""
+    "example": "3210 0100 - if-eq v0, v1, +0x0001",
+    "example_desc": "Branches to +0x0001 if v0 equals v1."
   },
   {
     "opcode": "33",
@@ -672,8 +672,8 @@
     "short_desc": "Branch if two registers are not equal.",
     "long_desc": "Branches to the instruction at the offset +CCCC if the values in vA and vB are not equal. Otherwise, execution continues with the next instruction.",
     "note": "The branch offset must not be 0.",
-    "example": "",
-    "example_desc": ""
+    "example": "3310 0100 - if-ne v0, v1, +0x0001",
+    "example_desc": "Branches to +0x0001 if v0 does not equal v1."
   },
   {
     "opcode": "34",
@@ -685,8 +685,8 @@
     "short_desc": "Branch if the first register is less than the second.",
     "long_desc": "Branches to the instruction at the offset +CCCC if the value in vA is less than the value in vB. Otherwise, execution continues with the next instruction.",
     "note": "The branch offset must not be 0.",
-    "example": "",
-    "example_desc": ""
+    "example": "3410 0100 - if-lt v0, v1, +0x0001",
+    "example_desc": "Branches to +0x0001 if v0 is less than v1."
   },
   {
     "opcode": "35",
@@ -698,8 +698,8 @@
     "short_desc": "Branch if the first register is greater than or equal to the second.",
     "long_desc": "Branches to the instruction at the offset +CCCC if the value in vA is greater than or equal to the value in vB. Otherwise, execution continues with the next instruction.",
     "note": "The branch offset must not be 0.",
-    "example": "",
-    "example_desc": ""
+    "example": "3510 0100 - if-ge v0, v1, +0x0001",
+    "example_desc": "Branches to +0x0001 if v0 is greater than or equal to v1."
   },
   {
     "opcode": "36",
@@ -711,8 +711,8 @@
     "short_desc": "Branch if the first register is greater than the second.",
     "long_desc": "Branches to the instruction at the offset +CCCC if the value in vA is greater than the value in vB. Otherwise, execution continues with the next instruction.",
     "note": "The branch offset must not be 0.",
-    "example": "",
-    "example_desc": ""
+    "example": "3610 0100 - if-gt v0, v1, +0x0001",
+    "example_desc": "Branches to +0x0001 if v0 is greater than v1."
   },
   {
     "opcode": "37",
@@ -724,8 +724,8 @@
     "short_desc": "Branch if the first register is less than or equal to the second.",
     "long_desc": "Branches to the instruction at the offset +CCCC if the value in vA is less than or equal to the value in vB. Otherwise, execution continues with the next instruction.",
     "note": "The branch offset must not be 0.",
-    "example": "",
-    "example_desc": ""
+    "example": "3710 0100 - if-le v0, v1, +0x0001",
+    "example_desc": "Branches to +0x0001 if v0 is less than or equal to v1."
   },
   {
     "opcode": "38",
@@ -737,8 +737,8 @@
     "short_desc": "Branch if the register is equal to zero.",
     "long_desc": "Branches to the instruction at the offset +BBBB if the value in vAA is equal to zero. Otherwise, execution continues with the next instruction.",
     "note": "The branch offset must not be 0.",
-    "example": "",
-    "example_desc": ""
+    "example": "3800 0100 - if-eqz v0, +0x0001",
+    "example_desc": "Branches to +0x0001 if v0 equals zero."
   },
   {
     "opcode": "39",
@@ -750,8 +750,8 @@
     "short_desc": "Branch if the register is not equal to zero.",
     "long_desc": "Branches to the instruction at the offset +BBBB if the value in vAA is not equal to zero. Otherwise, execution continues with the next instruction.",
     "note": "The branch offset must not be 0.",
-    "example": "",
-    "example_desc": ""
+    "example": "3900 0100 - if-nez v0, +0x0001",
+    "example_desc": "Branches to +0x0001 if v0 does not equal zero."
   },
   {
     "opcode": "3A",
@@ -763,8 +763,8 @@
     "short_desc": "Branch if the register is less than zero.",
     "long_desc": "Branches to the instruction at the offset +BBBB if the value in vAA is less than zero. Otherwise, execution continues with the next instruction.",
     "note": "The branch offset must not be 0.",
-    "example": "",
-    "example_desc": ""
+    "example": "3A00 0100 - if-ltz v0, +0x0001",
+    "example_desc": "Branches to +0x0001 if v0 is less than zero."
   },
   {
     "opcode": "3B",
@@ -776,8 +776,8 @@
     "short_desc": "Branch if the register is greater than or equal to zero.",
     "long_desc": "Branches to the instruction at the offset +BBBB if the value in vAA is greater than or equal to zero. Otherwise, execution continues with the next instruction.",
     "note": "The branch offset must not be 0.",
-    "example": "",
-    "example_desc": ""
+    "example": "3B00 0100 - if-gez v0, +0x0001",
+    "example_desc": "Branches to +0x0001 if v0 is greater than or equal to zero."
   },
   {
     "opcode": "3C",
@@ -789,8 +789,8 @@
     "short_desc": "Branch if the register is greater than zero.",
     "long_desc": "Branches to the instruction at the offset +BBBB if the value in vAA is greater than zero. Otherwise, execution continues with the next instruction.",
     "note": "The branch offset must not be 0.",
-    "example": "",
-    "example_desc": ""
+    "example": "3C00 0100 - if-gtz v0, +0x0001",
+    "example_desc": "Branches to +0x0001 if v0 is greater than zero."
   },
   {
     "opcode": "3D",
@@ -802,8 +802,8 @@
     "short_desc": "Branch if the register is less than or equal to zero.",
     "long_desc": "Branches to the instruction at the offset +BBBB if the value in vAA is less than or equal to zero. Otherwise, execution continues with the next instruction.",
     "note": "The branch offset must not be 0.",
-    "example": "",
-    "example_desc": ""
+    "example": "3D00 0100 - if-lez v0, +0x0001",
+    "example_desc": "Branches to +0x0001 if v0 is less than or equal to zero."
   },
   {
     "opcode": "3E",
@@ -893,8 +893,8 @@
     "short_desc": "Get an integer value from an array.",
     "long_desc": "Retrieves the integer value from the array referenced by vBB at the index specified by vCC and stores it in vAA.",
     "note": "",
-    "example": "",
-    "example_desc": ""
+    "example": "4400 0102 - aget v0, v1, v2",
+    "example_desc": "Gets the integer value from array v1 at index v2 and stores it in v0."
   },
   {
     "opcode": "45",
@@ -906,8 +906,8 @@
     "short_desc": "Get a long or double value from an array.",
     "long_desc": "Retrieves the long or double value from the array referenced by vBB at the index specified by vCC and stores it in vAA,vAA+1.",
     "note": "",
-    "example": "",
-    "example_desc": ""
+    "example": "4500 0102 - aget-wide v0, v1, v2",
+    "example_desc": "Gets the long/double value from array v1 at index v2 and stores it in v0,v1."
   },
   {
     "opcode": "46",
@@ -919,8 +919,8 @@
     "short_desc": "Get an object reference from an array.",
     "long_desc": "Retrieves the object reference from the array referenced by vBB at the index specified by vCC and stores it in vAA.",
     "note": "",
-    "example": "",
-    "example_desc": ""
+    "example": "4600 0102 - aget-object v0, v1, v2",
+    "example_desc": "Gets the object reference from array v1 at index v2 and stores it in v0."
   },
   {
     "opcode": "47",
@@ -932,8 +932,8 @@
     "short_desc": "Get a boolean value from an array.",
     "long_desc": "Retrieves the boolean value from the array referenced by vBB at the index specified by vCC and stores it in vAA.",
     "note": "",
-    "example": "",
-    "example_desc": ""
+    "example": "4700 0102 - aget-boolean v0, v1, v2",
+    "example_desc": "Gets the boolean value from array v1 at index v2 and stores it in v0."
   },
   {
     "opcode": "48",
@@ -945,8 +945,8 @@
     "short_desc": "Get a byte value from an array.",
     "long_desc": "Retrieves the byte value from the array referenced by vBB at the index specified by vCC and stores it in vAA.",
     "note": "",
-    "example": "",
-    "example_desc": ""
+    "example": "4800 0102 - aget-byte v0, v1, v2",
+    "example_desc": "Gets the byte value from array v1 at index v2 and stores it in v0."
   },
   {
     "opcode": "49",
@@ -958,8 +958,8 @@
     "short_desc": "Get a char value from an array.",
     "long_desc": "Retrieves the char value from the array referenced by vBB at the index specified by vCC and stores it in vAA.",
     "note": "",
-    "example": "",
-    "example_desc": ""
+    "example": "4900 0102 - aget-char v0, v1, v2",
+    "example_desc": "Gets the char value from array v1 at index v2 and stores it in v0."
   },
   {
     "opcode": "4A",
@@ -971,8 +971,8 @@
     "short_desc": "Get a short value from an array.",
     "long_desc": "Retrieves the short value from the array referenced by vBB at the index specified by vCC and stores it in vAA.",
     "note": "",
-    "example": "",
-    "example_desc": ""
+    "example": "4A00 0102 - aget-short v0, v1, v2",
+    "example_desc": "Gets the short value from array v1 at index v2 and stores it in v0."
   },
   {
     "opcode": "4B",
@@ -984,8 +984,8 @@
     "short_desc": "Store an integer value into an array.",
     "long_desc": "Stores the integer value from vAA into the array referenced by vBB at the index specified by vCC.",
     "note": "",
-    "example": "",
-    "example_desc": ""
+    "example": "4B00 0102 - aput v0, v1, v2",
+    "example_desc": "Stores the integer value from v0 into array v1 at index v2."
   },
   {
     "opcode": "4C",
@@ -997,8 +997,8 @@
     "short_desc": "Store a long or double value into an array.",
     "long_desc": "Stores the long or double value from vAA,vAA+1 into the array referenced by vBB at the index specified by vCC.",
     "note": "",
-    "example": "",
-    "example_desc": ""
+    "example": "4C00 0102 - aput-wide v0, v1, v2",
+    "example_desc": "Stores the long/double value from v0,v1 into array v2 at index v3."
   },
   {
     "opcode": "4D",
@@ -1010,8 +1010,8 @@
     "short_desc": "Store an object reference into an array.",
     "long_desc": "Stores the object reference from vAA into the array referenced by vBB at the index specified by vCC.",
     "note": "",
-    "example": "",
-    "example_desc": ""
+    "example": "4D00 0102 - aput-object v0, v1, v2",
+    "example_desc": "Stores the object reference from v0 into array v1 at index v2."
   },
   {
     "opcode": "4E",
@@ -1023,8 +1023,8 @@
     "short_desc": "Store a boolean value into an array.",
     "long_desc": "Stores the boolean value from vAA into the array referenced by vBB at the index specified by vCC.",
     "note": "",
-    "example": "",
-    "example_desc": ""
+    "example": "4E00 0102 - aput-boolean v0, v1, v2",
+    "example_desc": "Stores the boolean value from v0 into array v1 at index v2."
   },
   {
     "opcode": "4F",
@@ -1036,8 +1036,8 @@
     "short_desc": "Store a byte value into an array.",
     "long_desc": "Stores the byte value from vAA into the array referenced by vBB at the index specified by vCC.",
     "note": "",
-    "example": "",
-    "example_desc": ""
+    "example": "4F00 0102 - aput-byte v0, v1, v2",
+    "example_desc": "Stores the byte value from v0 into array v1 at index v2."
   },
   {
     "opcode": "50",
@@ -1049,8 +1049,8 @@
     "short_desc": "Store a char value into an array.",
     "long_desc": "Stores the char value from vAA into the array referenced by vBB at the index specified by vCC.",
     "note": "",
-    "example": "",
-    "example_desc": ""
+    "example": "5000 0102 - aput-char v0, v1, v2",
+    "example_desc": "Stores the char value from v0 into array v1 at index v2."
   },
   {
     "opcode": "51",
@@ -1062,8 +1062,8 @@
     "short_desc": "Store a short value into an array.",
     "long_desc": "Stores the short value from vAA into the array referenced by vBB at the index specified by vCC.",
     "note": "",
-    "example": "",
-    "example_desc": ""
+    "example": "5100 0102 - aput-short v0, v1, v2",
+    "example_desc": "Stores the short value from v0 into array v1 at index v2."
   },
   {
     "opcode": "52",
@@ -1075,8 +1075,8 @@
     "short_desc": "Get an instance field value.",
     "long_desc": "Retrieves the value of the instance field specified by field@CCCC from the object referenced by vB and stores it in vA.",
     "note": "",
-    "example": "",
-    "example_desc": ""
+    "example": "5210 0100 - iget v0, v1, field@0001",
+    "example_desc": "Gets the integer instance field at field@0001 from object v1 and stores it in v0."
   },
   {
     "opcode": "53",
@@ -1088,8 +1088,8 @@
     "short_desc": "Get a long or double instance field value.",
     "long_desc": "Retrieves the long or double value of the instance field specified by field@CCCC from the object referenced by vB and stores it in vA,vA+1.",
     "note": "",
-    "example": "",
-    "example_desc": ""
+    "example": "5310 0100 - iget-wide v0, v1, field@0001",
+    "example_desc": "Gets the long/double instance field at field@0001 from object v1 and stores it in v0,v1."
   },
   {
     "opcode": "54",
@@ -1101,8 +1101,8 @@
     "short_desc": "Get an object reference instance field value.",
     "long_desc": "Retrieves the object reference of the instance field specified by field@CCCC from the object referenced by vB and stores it in vA.",
     "note": "",
-    "example": "",
-    "example_desc": ""
+    "example": "5410 0100 - iget-object v0, v1, field@0001",
+    "example_desc": "Gets the object reference instance field at field@0001 from object v1 and stores it in v0."
   },
   {
     "opcode": "55",
@@ -1114,8 +1114,8 @@
     "short_desc": "Get a boolean instance field value.",
     "long_desc": "Retrieves the boolean value of the instance field specified by field@CCCC from the object referenced by vB and stores it in vA.",
     "note": "",
-    "example": "",
-    "example_desc": ""
+    "example": "5510 0100 - iget-boolean v0, v1, field@0001",
+    "example_desc": "Gets the boolean instance field at field@0001 from object v1 and stores it in v0."
   },
   {
     "opcode": "56",
@@ -1127,8 +1127,8 @@
     "short_desc": "Get a byte instance field value.",
     "long_desc": "Retrieves the byte value of the instance field specified by field@CCCC from the object referenced by vB and stores it in vA.",
     "note": "",
-    "example": "",
-    "example_desc": ""
+    "example": "5610 0100 - iget-byte v0, v1, field@0001",
+    "example_desc": "Gets the byte instance field at field@0001 from object v1 and stores it in v0."
   },
   {
     "opcode": "57",
@@ -1140,8 +1140,8 @@
     "short_desc": "Get a char instance field value.",
     "long_desc": "Retrieves the char value of the instance field specified by field@CCCC from the object referenced by vB and stores it in vA.",
     "note": "",
-    "example": "",
-    "example_desc": ""
+    "example": "5710 0100 - iget-char v0, v1, field@0001",
+    "example_desc": "Gets the char instance field at field@0001 from object v1 and stores it in v0."
   },
   {
     "opcode": "58",
@@ -1153,8 +1153,8 @@
     "short_desc": "Get a short instance field value.",
     "long_desc": "Retrieves the short value of the instance field specified by field@CCCC from the object referenced by vB and stores it in vA.",
     "note": "",
-    "example": "",
-    "example_desc": ""
+    "example": "5810 0100 - iget-short v0, v1, field@0001",
+    "example_desc": "Gets the short instance field at field@0001 from object v1 and stores it in v0."
   },
   {
     "opcode": "59",
@@ -1166,8 +1166,8 @@
     "short_desc": "Store a value into an instance field.",
     "long_desc": "Stores the value from vA into the instance field specified by field@CCCC of the object referenced by vB.",
     "note": "",
-    "example": "",
-    "example_desc": ""
+    "example": "5910 0100 - iput v0, v1, field@0001",
+    "example_desc": "Stores the integer value from v0 into instance field@0001 of object v1."
   },
   {
     "opcode": "5A",
@@ -1179,8 +1179,8 @@
     "short_desc": "Store a long or double value into an instance field.",
     "long_desc": "Stores the long or double value from vA,vA+1 into the instance field specified by field@CCCC of the object referenced by vB.",
     "note": "",
-    "example": "",
-    "example_desc": ""
+    "example": "5A10 0100 - iput-wide v0, v1, field@0001",
+    "example_desc": "Stores the long/double value from v0,v1 into instance field@0001 of object v2."
   },
   {
     "opcode": "5B",
@@ -1192,8 +1192,8 @@
     "short_desc": "Store an object reference into an instance field.",
     "long_desc": "Stores the object reference from vA into the instance field specified by field@CCCC of the object referenced by vB.",
     "note": "",
-    "example": "",
-    "example_desc": ""
+    "example": "5B10 0100 - iput-object v0, v1, field@0001",
+    "example_desc": "Stores the object reference from v0 into instance field@0001 of object v1."
   },
   {
     "opcode": "5C",
@@ -1205,8 +1205,8 @@
     "short_desc": "Store a boolean value into an instance field.",
     "long_desc": "Stores the boolean value from vA into the instance field specified by field@CCCC of the object referenced by vB.",
     "note": "",
-    "example": "",
-    "example_desc": ""
+    "example": "5C10 0100 - iput-boolean v0, v1, field@0001",
+    "example_desc": "Stores the boolean value from v0 into instance field@0001 of object v1."
   },
   {
     "opcode": "5D",
@@ -1218,8 +1218,8 @@
     "short_desc": "Store a byte value into an instance field.",
     "long_desc": "Stores the byte value from vA into the instance field specified by field@CCCC of the object referenced by vB.",
     "note": "",
-    "example": "",
-    "example_desc": ""
+    "example": "5D10 0100 - iput-byte v0, v1, field@0001",
+    "example_desc": "Stores the byte value from v0 into instance field@0001 of object v1."
   },
   {
     "opcode": "5E",
@@ -1231,8 +1231,8 @@
     "short_desc": "Store a char value into an instance field.",
     "long_desc": "Stores the char value from vA into the instance field specified by field@CCCC of the object referenced by vB.",
     "note": "",
-    "example": "",
-    "example_desc": ""
+    "example": "5E10 0100 - iput-char v0, v1, field@0001",
+    "example_desc": "Stores the char value from v0 into instance field@0001 of object v1."
   },
   {
     "opcode": "5F",
@@ -1244,8 +1244,8 @@
     "short_desc": "Store a short value into an instance field.",
     "long_desc": "Stores the short value from vA into the instance field specified by field@CCCC of the object referenced by vB.",
     "note": "",
-    "example": "",
-    "example_desc": ""
+    "example": "5F10 0100 - iput-short v0, v1, field@0001",
+    "example_desc": "Stores the short value from v0 into instance field@0001 of object v1."
   },
   {
     "opcode": "60",
@@ -1257,8 +1257,8 @@
     "short_desc": "Get a static field value.",
     "long_desc": "Retrieves the value of the static field specified by field@BBBB and stores it in vAA.",
     "note": "",
-    "example": "",
-    "example_desc": ""
+    "example": "6000 0100 - sget v0, field@0001",
+    "example_desc": "Gets the integer static field at field@0001 and stores it in v0."
   },
   {
     "opcode": "61",
@@ -1270,8 +1270,8 @@
     "short_desc": "Get a long or double static field value.",
     "long_desc": "Retrieves the long or double value of the static field specified by field@BBBB and stores it in vAA,vAA+1.",
     "note": "",
-    "example": "",
-    "example_desc": ""
+    "example": "6100 0100 - sget-wide v0, field@0001",
+    "example_desc": "Gets the long/double static field at field@0001 and stores it in v0,v1."
   },
   {
     "opcode": "62",
@@ -1283,8 +1283,8 @@
     "short_desc": "Get an object reference static field value.",
     "long_desc": "Retrieves the object reference of the static field specified by field@BBBB and stores it in vAA.",
     "note": "",
-    "example": "",
-    "example_desc": ""
+    "example": "6200 0100 - sget-object v0, field@0001",
+    "example_desc": "Gets the object reference static field at field@0001 and stores it in v0."
   },
   {
     "opcode": "63",
@@ -1296,8 +1296,8 @@
     "short_desc": "Get a boolean static field value.",
     "long_desc": "Retrieves the boolean value of the static field specified by field@BBBB and stores it in vAA.",
     "note": "",
-    "example": "",
-    "example_desc": ""
+    "example": "6300 0100 - sget-boolean v0, field@0001",
+    "example_desc": "Gets the boolean static field at field@0001 and stores it in v0."
   },
   {
     "opcode": "64",
@@ -1309,8 +1309,8 @@
     "short_desc": "Get a byte static field value.",
     "long_desc": "Retrieves the byte value of the static field specified by field@BBBB and stores it in vAA.",
     "note": "",
-    "example": "",
-    "example_desc": ""
+    "example": "6400 0100 - sget-byte v0, field@0001",
+    "example_desc": "Gets the byte static field at field@0001 and stores it in v0."
   },
   {
     "opcode": "65",
@@ -1322,8 +1322,8 @@
     "short_desc": "Get a char static field value.",
     "long_desc": "Retrieves the char value of the static field specified by field@BBBB and stores it in vAA.",
     "note": "",
-    "example": "",
-    "example_desc": ""
+    "example": "6500 0100 - sget-char v0, field@0001",
+    "example_desc": "Gets the char static field at field@0001 and stores it in v0."
   },
   {
     "opcode": "66",
@@ -1335,8 +1335,8 @@
     "short_desc": "Get a short static field value.",
     "long_desc": "Retrieves the short value of the static field specified by field@BBBB and stores it in vAA.",
     "note": "",
-    "example": "",
-    "example_desc": ""
+    "example": "6600 0100 - sget-short v0, field@0001",
+    "example_desc": "Gets the short static field at field@0001 and stores it in v0."
   },
   {
     "opcode": "67",
@@ -1348,8 +1348,8 @@
     "short_desc": "Store a value into a static field.",
     "long_desc": "Stores the value from vAA into the static field specified by field@BBBB.",
     "note": "",
-    "example": "",
-    "example_desc": ""
+    "example": "6700 0100 - sput v0, field@0001",
+    "example_desc": "Stores the integer value from v0 into static field@0001."
   },
   {
     "opcode": "68",
@@ -1361,8 +1361,8 @@
     "short_desc": "Store a long or double value into a static field.",
     "long_desc": "Stores the long or double value from vAA,vAA+1 into the static field specified by field@BBBB.",
     "note": "",
-    "example": "",
-    "example_desc": ""
+    "example": "6800 0100 - sput-wide v0, field@0001",
+    "example_desc": "Stores the long/double value from v0,v1 into static field@0001."
   },
   {
     "opcode": "69",
@@ -1374,8 +1374,8 @@
     "short_desc": "Store an object reference into a static field.",
     "long_desc": "Stores the object reference from vAA into the static field specified by field@BBBB.",
     "note": "",
-    "example": "",
-    "example_desc": ""
+    "example": "6900 0100 - sput-object v0, field@0001",
+    "example_desc": "Stores the object reference from v0 into static field@0001."
   },
   {
     "opcode": "6A",
@@ -1387,8 +1387,8 @@
     "short_desc": "Store a boolean value into a static field.",
     "long_desc": "Stores the boolean value from vAA into the static field specified by field@BBBB.",
     "note": "",
-    "example": "",
-    "example_desc": ""
+    "example": "6A00 0100 - sput-boolean v0, field@0001",
+    "example_desc": "Stores the boolean value from v0 into static field@0001."
   },
   {
     "opcode": "6B",
@@ -1400,8 +1400,8 @@
     "short_desc": "Store a byte value into a static field.",
     "long_desc": "Stores the byte value from vAA into the static field specified by field@BBBB.",
     "note": "",
-    "example": "",
-    "example_desc": ""
+    "example": "6B00 0100 - sput-byte v0, field@0001",
+    "example_desc": "Stores the byte value from v0 into static field@0001."
   },
   {
     "opcode": "6C",
@@ -1413,8 +1413,8 @@
     "short_desc": "Store a char value into a static field.",
     "long_desc": "Stores the char value from vAA into the static field specified by field@BBBB.",
     "note": "",
-    "example": "",
-    "example_desc": ""
+    "example": "6C00 0100 - sput-char v0, field@0001",
+    "example_desc": "Stores the char value from v0 into static field@0001."
   },
   {
     "opcode": "6D",
@@ -1426,8 +1426,8 @@
     "short_desc": "Store a short value into a static field.",
     "long_desc": "Stores the short value from vAA into the static field specified by field@BBBB.",
     "note": "",
-    "example": "",
-    "example_desc": ""
+    "example": "6D00 0100 - sput-short v0, field@0001",
+    "example_desc": "Stores the short value from v0 into static field@0001."
   },
   {
     "opcode": "6E",
@@ -1439,8 +1439,8 @@
     "short_desc": "Invoke a virtual method.",
     "long_desc": "Invokes the virtual method specified by meth@BBBB with the arguments from the specified registers. The result (if any) can be stored with a `move-result*` instruction immediately following this one.",
     "note": "This is used to invoke normal virtual methods that are not `static`, `private`, or constructor.",
-    "example": "",
-    "example_desc": ""
+    "example": "6E54 0300 1000 - invoke-virtual {v0, v1}, meth@0003",
+    "example_desc": "Invokes the virtual method at meth@0003 with arguments from v0, v1."
   },
   {
     "opcode": "6F",
@@ -1452,8 +1452,8 @@
     "short_desc": "Invoke the closest superclass's virtual method.",
     "long_desc": "Invokes the closest superclass's virtual method specified by meth@BBBB with the arguments from the specified registers. This is used for methods that are not `static`, `private`, or constructor.",
     "note": "For interface methods, this invokes the most specific, non-overridden version of the method. In Dex files prior to version 037, having an interface `method_id` is illegal and undefined",
-    "example": "",
-    "example_desc": ""
+    "example": "6F54 0300 1000 - invoke-super {v0, v1}, meth@0003",
+    "example_desc": "Invokes the superclass method at meth@0003 with arguments from v0, v1."
   },
   {
     "opcode": "70",
@@ -1465,8 +1465,8 @@
     "short_desc": "Invoke a direct method.",
     "long_desc": "Invokes the direct method specified by meth@BBBB with the arguments from the specified registers. Direct methods are non-overridable instance methods, such as `private` methods or constructor.",
     "note": "",
-    "example": "",
-    "example_desc": ""
+    "example": "7054 0300 1000 - invoke-direct {v0, v1}, meth@0003",
+    "example_desc": "Invokes the direct method at meth@0003 with arguments from v0, v1."
   },
   {
     "opcode": "71",
@@ -1478,8 +1478,8 @@
     "short_desc": "Invoke a static method.",
     "long_desc": "Invokes the static method specified by meth@BBBB with the arguments from the specified registers. Static methods are always direct methods.",
     "note": "",
-    "example": "",
-    "example_desc": ""
+    "example": "7154 0300 1000 - invoke-static {v0, v1}, meth@0003",
+    "example_desc": "Invokes the static method at meth@0003 with arguments from v0, v1."
   },
   {
     "opcode": "72",
@@ -1491,8 +1491,8 @@
     "short_desc": "Invoke an interface method.",
     "long_desc": "Invokes the interface method specified by meth@BBBB with the arguments from the specified registers. This is used for methods on objects whose concrete class is not known.",
     "note": "",
-    "example": "",
-    "example_desc": ""
+    "example": "7254 0300 1000 - invoke-interface {v0, v1}, meth@0003",
+    "example_desc": "Invokes the interface method at meth@0003 with arguments from v0, v1."
   },
   {
     "opcode": "73",
@@ -1517,8 +1517,8 @@
     "short_desc": "Invoke a virtual method with a range of registers.",
     "long_desc": "Invokes the virtual method specified by meth@BBBB with the arguments from the specified range of registers. The result (if any) can be stored with a `move-result*` instruction immediately following this one.",
     "note": "",
-    "example": "",
-    "example_desc": ""
+    "example": "7402 0300 0000 - invoke-virtual/range {v0 .. v1}, meth@0003",
+    "example_desc": "Invokes the virtual method at meth@0003 with arguments from registers v0 through v1."
   },
   {
     "opcode": "75",
@@ -1530,8 +1530,8 @@
     "short_desc": "Invoke the closest superclass's virtual method with a range of registers.",
     "long_desc": "Invokes the closest superclass's virtual method specified by meth@BBBB with the arguments from the specified range of registers.",
     "note": "",
-    "example": "",
-    "example_desc": ""
+    "example": "7502 0300 0000 - invoke-super/range {v0 .. v1}, meth@0003",
+    "example_desc": "Invokes the superclass method at meth@0003 with arguments from registers v0 through v1."
   },
   {
     "opcode": "76",
@@ -1543,8 +1543,8 @@
     "short_desc": "Invoke a direct method with a range of registers.",
     "long_desc": "Invokes the direct method specified by meth@BBBB with the arguments from the specified range of registers. Direct methods are non-overridable instance methods, such as `private` methods or constructors.",
     "note": "",
-    "example": "",
-    "example_desc": ""
+    "example": "7602 0300 0000 - invoke-direct/range {v0 .. v1}, meth@0003",
+    "example_desc": "Invokes the direct method at meth@0003 with arguments from registers v0 through v1."
   },
   {
     "opcode": "77",
@@ -1556,8 +1556,8 @@
     "short_desc": "Invoke a static method with a range of registers.",
     "long_desc": "Invokes the static method specified by meth@BBBB with the arguments from the specified range of registers. Static methods are always direct methods.",
     "note": "",
-    "example": "",
-    "example_desc": ""
+    "example": "7702 0300 0000 - invoke-static/range {v0 .. v1}, meth@0003",
+    "example_desc": "Invokes the static method at meth@0003 with arguments from registers v0 through v1."
   },
   {
     "opcode": "78",
@@ -1569,8 +1569,8 @@
     "short_desc": "Invoke an interface method with a range of registers.",
     "long_desc": "Invokes the interface method specified by meth@BBBB with the arguments from the specified range of registers. This is used for methods on objects whose concrete class is not known.",
     "note": "",
-    "example": "",
-    "example_desc": ""
+    "example": "7802 0300 0000 - invoke-interface/range {v0 .. v1}, meth@0003",
+    "example_desc": "Invokes the interface method at meth@0003 with arguments from registers v0 through v1."
   },
   {
     "opcode": "79",
@@ -1608,8 +1608,8 @@
     "short_desc": "Negate an integer value.",
     "long_desc": "Negates the integer value in vB and stores the result in vA.",
     "note": "",
-    "example": "",
-    "example_desc": ""
+    "example": "7B10 - neg-int v0, v1",
+    "example_desc": "Negates the integer value in v1 and stores the result in v0."
   },
   {
     "opcode": "7C",
@@ -1621,8 +1621,8 @@
     "short_desc": "Perform bitwise NOT on an integer value.",
     "long_desc": "Performs a bitwise NOT operation on the integer value in vB and stores the result in vA.",
     "note": "",
-    "example": "",
-    "example_desc": ""
+    "example": "7C10 - not-int v0, v1",
+    "example_desc": "Performs bitwise NOT on the integer value in v1 and stores the result in v0."
   },
   {
     "opcode": "7D",
@@ -1634,8 +1634,8 @@
     "short_desc": "Negate a long value.",
     "long_desc": "Negates the long value in vB,vB+1 and stores the result in vA,vA+1.",
     "note": "",
-    "example": "",
-    "example_desc": ""
+    "example": "7D10 - neg-long v0, v1",
+    "example_desc": "Negates the long value in (v1,v2) and stores the result in (v0,v1)."
   },
   {
     "opcode": "7E",
@@ -1647,8 +1647,8 @@
     "short_desc": "Perform bitwise NOT on a long value.",
     "long_desc": "Performs a bitwise NOT operation on the long value in vB,vB+1 and stores the result in vA,vA+1.",
     "note": "",
-    "example": "",
-    "example_desc": ""
+    "example": "7E10 - not-long v0, v1",
+    "example_desc": "Performs bitwise NOT on the long value in (v1,v2) and stores the result in (v0,v1)."
   },
   {
     "opcode": "7F",
@@ -1660,8 +1660,8 @@
     "short_desc": "Negate a float value.",
     "long_desc": "Negates the float value in vB and stores the result in vA.",
     "note": "",
-    "example": "",
-    "example_desc": ""
+    "example": "7F10 - neg-float v0, v1",
+    "example_desc": "Negates the float value in v1 and stores the result in v0."
   },
   {
     "opcode": "80",
@@ -1673,8 +1673,8 @@
     "short_desc": "Negate a double value.",
     "long_desc": "Negates the double value in vB,vB+1 and stores the result in vA,vA+1.",
     "note": "",
-    "example": "",
-    "example_desc": ""
+    "example": "8010 - neg-double v0, v1",
+    "example_desc": "Negates the double value in (v1,v2) and stores the result in (v0,v1)."
   },
   {
     "opcode": "81",
@@ -1686,8 +1686,8 @@
     "short_desc": "Convert an integer to a long.",
     "long_desc": "Converts the integer value in vB to a long value and stores the result in vA,vA+1.",
     "note": "",
-    "example": "",
-    "example_desc": ""
+    "example": "8110 - int-to-long v0, v1",
+    "example_desc": "Converts the integer in v1 to a long and stores it in (v0,v1)."
   },
   {
     "opcode": "82",
@@ -1699,8 +1699,8 @@
     "short_desc": "Convert an integer to a float.",
     "long_desc": "Converts the integer value in vB to a float value and stores the result in vA.",
     "note": "",
-    "example": "",
-    "example_desc": ""
+    "example": "8210 - int-to-float v0, v1",
+    "example_desc": "Converts the integer in v1 to a float and stores it in v0."
   },
   {
     "opcode": "83",
@@ -1712,8 +1712,8 @@
     "short_desc": "Convert an integer to a double.",
     "long_desc": "Converts the integer value in vB to a double value and stores the result in vA,vA+1.",
     "note": "",
-    "example": "",
-    "example_desc": ""
+    "example": "8310 - int-to-double v0, v1",
+    "example_desc": "Converts the integer in v1 to a double and stores it in (v0,v1)."
   },
   {
     "opcode": "84",
@@ -1725,8 +1725,8 @@
     "short_desc": "Convert a long to an integer.",
     "long_desc": "Converts the long value in vB,vB+1 to an integer value and stores the result in vA.",
     "note": "",
-    "example": "",
-    "example_desc": ""
+    "example": "8410 - long-to-int v0, v1",
+    "example_desc": "Converts the long in (v1,v2) to an integer and stores it in v0."
   },
   {
     "opcode": "85",
@@ -1738,8 +1738,8 @@
     "short_desc": "Convert a long to a float.",
     "long_desc": "Converts the long value in vB,vB+1 to a float value and stores the result in vA.",
     "note": "",
-    "example": "",
-    "example_desc": ""
+    "example": "8510 - long-to-float v0, v1",
+    "example_desc": "Converts the long in (v1,v2) to a float and stores it in v0."
   },
   {
     "opcode": "86",
@@ -1751,8 +1751,8 @@
     "short_desc": "Convert a long to a double.",
     "long_desc": "Converts the long value in vB,vB+1 to a double value and stores the result in vA,vA+1.",
     "note": "",
-    "example": "",
-    "example_desc": ""
+    "example": "8610 - long-to-double v0, v1",
+    "example_desc": "Converts the long in (v1,v2) to a double and stores it in (v0,v1)."
   },
   {
     "opcode": "87",
@@ -1764,8 +1764,8 @@
     "short_desc": "Convert a float to an integer.",
     "long_desc": "Converts the float value in vB to an integer value and stores the result in vA.",
     "note": "",
-    "example": "",
-    "example_desc": ""
+    "example": "8710 - float-to-int v0, v1",
+    "example_desc": "Converts the float in v1 to an integer and stores it in v0."
   },
   {
     "opcode": "88",
@@ -1777,8 +1777,8 @@
     "short_desc": "Convert a float to a long.",
     "long_desc": "Converts the float value in vB to a long value and stores the result in vA,vA+1.",
     "note": "",
-    "example": "",
-    "example_desc": ""
+    "example": "8810 - float-to-long v0, v1",
+    "example_desc": "Converts the float in v1 to a long and stores it in (v0,v1)."
   },
   {
     "opcode": "89",
@@ -1790,8 +1790,8 @@
     "short_desc": "Convert a float to a double.",
     "long_desc": "Converts the float value in vB to a double value and stores the result in vA,vA+1.",
     "note": "",
-    "example": "",
-    "example_desc": ""
+    "example": "8910 - float-to-double v0, v1",
+    "example_desc": "Converts the float in v1 to a double and stores it in (v0,v1)."
   },
   {
     "opcode": "8A",
@@ -1803,8 +1803,8 @@
     "short_desc": "Convert a double to an integer.",
     "long_desc": "Converts the double value in vB,vB+1 to an integer value and stores the result in vA.",
     "note": "",
-    "example": "",
-    "example_desc": ""
+    "example": "8A10 - double-to-int v0, v1",
+    "example_desc": "Converts the double in (v1,v2) to an integer and stores it in v0."
   },
   {
     "opcode": "8B",
@@ -1816,8 +1816,8 @@
     "short_desc": "Convert a double to a long.",
     "long_desc": "Converts the double value in vB,vB+1 to a long value and stores the result in vA,vA+1.",
     "note": "",
-    "example": "",
-    "example_desc": ""
+    "example": "8B10 - double-to-long v0, v1",
+    "example_desc": "Converts the double in (v1,v2) to a long and stores it in (v0,v1)."
   },
   {
     "opcode": "8C",
@@ -1829,8 +1829,8 @@
     "short_desc": "Convert a double to a float.",
     "long_desc": "Converts the double value in vB,vB+1 to a float value and stores the result in vA.",
     "note": "",
-    "example": "",
-    "example_desc": ""
+    "example": "8C10 - double-to-float v0, v1",
+    "example_desc": "Converts the double in (v1,v2) to a float and stores it in v0."
   },
   {
     "opcode": "8D",
@@ -1842,8 +1842,8 @@
     "short_desc": "Convert an integer to a byte.",
     "long_desc": "Converts the integer value in vB to a byte value and stores the result in vA.",
     "note": "",
-    "example": "",
-    "example_desc": ""
+    "example": "8D10 - int-to-byte v0, v1",
+    "example_desc": "Converts the integer in v1 to a byte and stores it in v0."
   },
   {
     "opcode": "8E",
@@ -1855,8 +1855,8 @@
     "short_desc": "Convert an integer to a char.",
     "long_desc": "Converts the integer value in vB to a char value and stores the result in vA.",
     "note": "",
-    "example": "",
-    "example_desc": ""
+    "example": "8E10 - int-to-char v0, v1",
+    "example_desc": "Converts the integer in v1 to a char and stores it in v0."
   },
   {
     "opcode": "8F",
@@ -1868,8 +1868,8 @@
     "short_desc": "Convert an integer to a short.",
     "long_desc": "Converts the integer value in vB to a short value and stores the result in vA.",
     "note": "",
-    "example": "",
-    "example_desc": ""
+    "example": "8F10 - int-to-short v0, v1",
+    "example_desc": "Converts the integer in v1 to a short and stores it in v0."
   },
   {
     "opcode": "90",
@@ -1881,8 +1881,8 @@
     "short_desc": "Add two integer values.",
     "long_desc": "Adds the integer values in vBB and vCC and stores the result in vAA.",
     "note": "",
-    "example": "",
-    "example_desc": ""
+    "example": "9000 0102 - add-int v0, v1, v2",
+    "example_desc": "Adds integers in v1 and v2, stores result in v0."
   },
   {
     "opcode": "91",
@@ -1894,8 +1894,8 @@
     "short_desc": "Subtract two integer values.",
     "long_desc": "Subtracts the integer value in vCC from the integer value in vBB and stores the result in vAA.",
     "note": "",
-    "example": "",
-    "example_desc": ""
+    "example": "9100 0102 - sub-int v0, v1, v2",
+    "example_desc": "Subtracts v2 from v1, stores result in v0."
   },
   {
     "opcode": "92",
@@ -1907,8 +1907,8 @@
     "short_desc": "Multiply two integer values.",
     "long_desc": "Multiplies the integer values in vBB and vCC and stores the result in vAA.",
     "note": "",
-    "example": "",
-    "example_desc": ""
+    "example": "9200 0102 - mul-int v0, v1, v2",
+    "example_desc": "Multiplies integers in v1 and v2, stores result in v0."
   },
   {
     "opcode": "93",
@@ -1920,8 +1920,8 @@
     "short_desc": "Divide two integer values.",
     "long_desc": "Divides the integer value in vBB by the integer value in vCC and stores the result in vAA.",
     "note": "",
-    "example": "",
-    "example_desc": ""
+    "example": "9300 0102 - div-int v0, v1, v2",
+    "example_desc": "Divides v1 by v2, stores result in v0."
   },
   {
     "opcode": "94",
@@ -1933,8 +1933,8 @@
     "short_desc": "Compute the remainder of two integer values.",
     "long_desc": "Computes the remainder of the integer value in vBB divided by the integer value in vCC and stores the result in vAA.",
     "note": "",
-    "example": "",
-    "example_desc": ""
+    "example": "9400 0102 - rem-int v0, v1, v2",
+    "example_desc": "Computes remainder of v1 divided by v2, stores result in v0."
   },
   {
     "opcode": "95",
@@ -1946,8 +1946,8 @@
     "short_desc": "Perform bitwise AND on two integer values.",
     "long_desc": "Performs a bitwise AND operation on the integer values in vBB and vCC and stores the result in vAA.",
     "note": "",
-    "example": "",
-    "example_desc": ""
+    "example": "9500 0102 - and-int v0, v1, v2",
+    "example_desc": "Performs bitwise AND on v1 and v2, stores result in v0."
   },
   {
     "opcode": "96",
@@ -1959,8 +1959,8 @@
     "short_desc": "Perform bitwise OR on two integer values.",
     "long_desc": "Performs a bitwise OR operation on the integer values in vBB and vCC and stores the result in vAA.",
     "note": "",
-    "example": "",
-    "example_desc": ""
+    "example": "9600 0102 - or-int v0, v1, v2",
+    "example_desc": "Performs bitwise OR on v1 and v2, stores result in v0."
   },
   {
     "opcode": "97",
@@ -1972,8 +1972,8 @@
     "short_desc": "Perform bitwise XOR on two integer values.",
     "long_desc": "Performs a bitwise XOR operation on the integer values in vBB and vCC and stores the result in vAA.",
     "note": "",
-    "example": "",
-    "example_desc": ""
+    "example": "9700 0102 - xor-int v0, v1, v2",
+    "example_desc": "Performs bitwise XOR on v1 and v2, stores result in v0."
   },
   {
     "opcode": "98",
@@ -1985,8 +1985,8 @@
     "short_desc": "Shift an integer value left.",
     "long_desc": "Shifts the integer value in vBB left by the number of bits specified in vCC and stores the result in vAA.",
     "note": "",
-    "example": "",
-    "example_desc": ""
+    "example": "9800 0102 - shl-int v0, v1, v2",
+    "example_desc": "Shifts v1 left by v2 bits, stores result in v0."
   },
   {
     "opcode": "99",
@@ -1998,8 +1998,8 @@
     "short_desc": "Shift an integer value right.",
     "long_desc": "Shifts the integer value in vBB right by the number of bits specified in vCC and stores the result in vAA.",
     "note": "",
-    "example": "",
-    "example_desc": ""
+    "example": "9900 0102 - shr-int v0, v1, v2",
+    "example_desc": "Shifts v1 right by v2 bits, stores result in v0."
   },
   {
     "opcode": "9A",
@@ -2011,8 +2011,8 @@
     "short_desc": "Unsigned shift an integer value right.",
     "long_desc": "Performs an unsigned right shift on the integer value in vBB by the number of bits specified in vCC and stores the result in vAA.",
     "note": "",
-    "example": "",
-    "example_desc": ""
+    "example": "9A00 0102 - ushr-int v0, v1, v2",
+    "example_desc": "Unsigned shifts v1 right by v2 bits, stores result in v0."
   },
   {
     "opcode": "9B",
@@ -2024,8 +2024,8 @@
     "short_desc": "Add two long values.",
     "long_desc": "Adds the long values in vBB,vBB+1 and vCC,vCC+1 and stores the result in vAA,vAA+1.",
     "note": "",
-    "example": "",
-    "example_desc": ""
+    "example": "9B00 0102 - add-long v0, v1, v2",
+    "example_desc": "Adds longs in (v1,v2) and (v3,v4), stores result in (v0,v1)."
   },
   {
     "opcode": "9C",
@@ -2037,8 +2037,8 @@
     "short_desc": "Subtract two long values.",
     "long_desc": "Subtracts the long value in vCC,vCC+1 from the long value in vBB,vBB+1 and stores the result in vAA,vAA+1.",
     "note": "",
-    "example": "",
-    "example_desc": ""
+    "example": "9C00 0102 - sub-long v0, v1, v2",
+    "example_desc": "Subtracts (v3,v4) from (v1,v2), stores result in (v0,v1)."
   },
   {
     "opcode": "9D",
@@ -2050,8 +2050,8 @@
     "short_desc": "Multiply two long values.",
     "long_desc": "Multiplies the long values in vBB,vBB+1 and vCC,vCC+1 and stores the result in vAA,vAA+1.",
     "note": "",
-    "example": "",
-    "example_desc": ""
+    "example": "9D00 0102 - mul-long v0, v1, v2",
+    "example_desc": "Multiplies longs in (v1,v2) and (v3,v4), stores result in (v0,v1)."
   },
   {
     "opcode": "9E",
@@ -2063,8 +2063,8 @@
     "short_desc": "Divide two long values.",
     "long_desc": "Divides the long value in vBB,vBB+1 by the long value in vCC,vCC+1 and stores the result in vAA,vAA+1.",
     "note": "",
-    "example": "",
-    "example_desc": ""
+    "example": "9E00 0102 - div-long v0, v1, v2",
+    "example_desc": "Divides (v1,v2) by (v3,v4), stores result in (v0,v1)."
   },
   {
     "opcode": "9F",
@@ -2076,8 +2076,8 @@
     "short_desc": "Compute the remainder of two long values.",
     "long_desc": "Computes the remainder of the long value in vBB,vBB+1 divided by the long value in vCC,vCC+1 and stores the result in vAA,vAA+1.",
     "note": "",
-    "example": "",
-    "example_desc": ""
+    "example": "9F00 0102 - rem-long v0, v1, v2",
+    "example_desc": "Computes remainder of (v1,v2) divided by (v3,v4), stores result in (v0,v1)."
   },
   {
     "opcode": "A0",
@@ -2089,8 +2089,8 @@
     "short_desc": "Perform bitwise AND on two long values.",
     "long_desc": "Performs a bitwise AND operation on the long values in vBB,vBB+1 and vCC,vCC+1 and stores the result in vAA,vAA+1.",
     "note": "",
-    "example": "",
-    "example_desc": ""
+    "example": "A000 0102 - and-long v0, v1, v2",
+    "example_desc": "Performs bitwise AND on (v1,v2) and (v3,v4), stores result in (v0,v1)."
   },
   {
     "opcode": "A1",
@@ -2102,8 +2102,8 @@
     "short_desc": "Perform bitwise OR on two long values.",
     "long_desc": "Performs a bitwise OR operation on the long values in vBB,vBB+1 and vCC,vCC+1 and stores the result in vAA,vAA+1.",
     "note": "",
-    "example": "",
-    "example_desc": ""
+    "example": "A100 0102 - or-long v0, v1, v2",
+    "example_desc": "Performs bitwise OR on (v1,v2) and (v3,v4), stores result in (v0,v1)."
   },
   {
     "opcode": "A2",
@@ -2115,8 +2115,8 @@
     "short_desc": "Perform bitwise XOR on two long values.",
     "long_desc": "Performs a bitwise XOR operation on the long values in vBB,vBB+1 and vCC,vCC+1 and stores the result in vAA,vAA+1.",
     "note": "",
-    "example": "",
-    "example_desc": ""
+    "example": "A200 0102 - xor-long v0, v1, v2",
+    "example_desc": "Performs bitwise XOR on (v1,v2) and (v3,v4), stores result in (v0,v1)."
   },
   {
     "opcode": "A3",
@@ -2128,8 +2128,8 @@
     "short_desc": "Shift a long value left.",
     "long_desc": "Shifts the long value in vBB,vBB+1 left by the number of bits specified in vCC and stores the result in vAA,vAA+1.",
     "note": "",
-    "example": "",
-    "example_desc": ""
+    "example": "A300 0102 - shl-long v0, v1, v2",
+    "example_desc": "Shifts (v1,v2) left by v3 bits, stores result in (v0,v1)."
   },
   {
     "opcode": "A4",
@@ -2141,8 +2141,8 @@
     "short_desc": "Shift a long value right.",
     "long_desc": "Shifts the long value in vBB,vBB+1 right by the number of bits specified in vCC and stores the result in vAA,vAA+1.",
     "note": "",
-    "example": "",
-    "example_desc": ""
+    "example": "A400 0102 - shr-long v0, v1, v2",
+    "example_desc": "Shifts (v1,v2) right by v3 bits, stores result in (v0,v1)."
   },
   {
     "opcode": "A5",
@@ -2154,8 +2154,8 @@
     "short_desc": "Unsigned shift a long value right.",
     "long_desc": "Performs an unsigned right shift on the long value in vBB,vBB+1 by the number of bits specified in vCC and stores the result in vAA,vAA+1.",
     "note": "",
-    "example": "",
-    "example_desc": ""
+    "example": "A500 0102 - ushr-long v0, v1, v2",
+    "example_desc": "Unsigned shifts (v1,v2) right by v3 bits, stores result in (v0,v1)."
   },
   {
     "opcode": "A6",
@@ -2167,8 +2167,8 @@
     "short_desc": "Perform the identified binary operation on the two source registers, storing the result in the destination register.",
     "long_desc": "Adds the float value in vBB to the float value in vCC and stores the result in vAA.",
     "note": "",
-    "example": "",
-    "example_desc": ""
+    "example": "A600 0102 - add-float v0, v1, v2",
+    "example_desc": "Adds floats in v1 and v2, stores result in v0."
   },
   {
     "opcode": "A7",
@@ -2180,8 +2180,8 @@
     "short_desc": "Perform the identified binary operation on the two source registers, storing the result in the destination register.",
     "long_desc": "Subtracts the float value in vCC from the float value in vBB and stores the result in vAA.",
     "note": "",
-    "example": "",
-    "example_desc": ""
+    "example": "A700 0102 - sub-float v0, v1, v2",
+    "example_desc": "Subtracts v2 from v1, stores result in v0."
   },
   {
     "opcode": "A8",
@@ -2193,8 +2193,8 @@
     "short_desc": "Perform the identified binary operation on the two source registers, storing the result in the destination register.",
     "long_desc": "Multiplies the float value in vBB by the float value in vCC and stores the result in vAA.",
     "note": "",
-    "example": "",
-    "example_desc": ""
+    "example": "A800 0102 - mul-float v0, v1, v2",
+    "example_desc": "Multiplies floats in v1 and v2, stores result in v0."
   },
   {
     "opcode": "A9",
@@ -2206,8 +2206,8 @@
     "short_desc": "Perform the identified binary operation on the two source registers, storing the result in the destination register.",
     "long_desc": "Divides the float value in vBB by the float value in vCC and stores the result in vAA.",
     "note": "",
-    "example": "",
-    "example_desc": ""
+    "example": "A900 0102 - div-float v0, v1, v2",
+    "example_desc": "Divides v1 by v2, stores result in v0."
   },
   {
     "opcode": "AA",
@@ -2219,8 +2219,8 @@
     "short_desc": "Perform the identified binary operation on the two source registers, storing the result in the destination register.",
     "long_desc": "Calculates the remainder of the division of the float value in vBB by the float value in vCC and stores the result in vAA.",
     "note": "",
-    "example": "",
-    "example_desc": ""
+    "example": "AA00 0102 - rem-float v0, v1, v2",
+    "example_desc": "Computes remainder of v1 divided by v2, stores result in v0."
   },
   {
     "opcode": "AB",
@@ -2232,8 +2232,8 @@
     "short_desc": "Perform the identified binary operation on the two source registers, storing the result in the destination register.",
     "long_desc": "Adds the double value in vBB,vBB+1 to the double value in vCC,vCC+1 and stores the result in vAA,vAA+1.",
     "note": "",
-    "example": "",
-    "example_desc": ""
+    "example": "AB00 0102 - add-double v0, v1, v2",
+    "example_desc": "Adds doubles in (v1,v2) and (v3,v4), stores result in (v0,v1)."
   },
   {
     "opcode": "AC",
@@ -2245,8 +2245,8 @@
     "short_desc": "Perform the identified binary operation on the two source registers, storing the result in the destination register.",
     "long_desc": "Subtracts the double value in vCC,vCC+1 from the double value in vBB,vBB+1 and stores the result in vAA,vAA+1.",
     "note": "",
-    "example": "",
-    "example_desc": ""
+    "example": "AC00 0102 - sub-double v0, v1, v2",
+    "example_desc": "Subtracts (v3,v4) from (v1,v2), stores result in (v0,v1)."
   },
   {
     "opcode": "AD",
@@ -2258,8 +2258,8 @@
     "short_desc": "Perform the identified binary operation on the two source registers, storing the result in the destination register.",
     "long_desc": "Multiplies the double value in vBB,vBB+1 by the double value in vCC,vCC+1 and stores the result in vAA,vAA+1.",
     "note": "",
-    "example": "",
-    "example_desc": ""
+    "example": "AD00 0102 - mul-double v0, v1, v2",
+    "example_desc": "Multiplies doubles in (v1,v2) and (v3,v4), stores result in (v0,v1)."
   },
   {
     "opcode": "AE",
@@ -2271,8 +2271,8 @@
     "short_desc": "Perform the identified binary operation on the two source registers, storing the result in the destination register.",
     "long_desc": "Divides the double value in vBB,vBB+1 by the double value in vCC,vCC+1 and stores the result in vAA,vAA+1.",
     "note": "",
-    "example": "",
-    "example_desc": ""
+    "example": "AE00 0102 - div-double v0, v1, v2",
+    "example_desc": "Divides (v1,v2) by (v3,v4), stores result in (v0,v1)."
   },
   {
     "opcode": "AF",
@@ -2284,8 +2284,8 @@
     "short_desc": "Perform the identified binary operation on the two source registers, storing the result in the destination register.",
     "long_desc": "Calculates the remainder of the division of the double value in vBB,vBB+1 by the double value in vCC,vCC+1 and stores the result in vAA,vAA+1.",
     "note": "",
-    "example": "",
-    "example_desc": ""
+    "example": "AF00 0102 - rem-double v0, v1, v2",
+    "example_desc": "Computes remainder of (v1,v2) divided by (v3,v4), stores result in (v0,v1)."
   },
   {
     "opcode": "B0",
@@ -2297,8 +2297,8 @@
     "short_desc": "Perform the identified binary operation on the two source registers, storing the result in the first source register.",
     "long_desc": "Adds the int value in vB to the int value in vA and stores the result in vA.",
     "note": "",
-    "example": "",
-    "example_desc": ""
+    "example": "B010 - add-int/2addr v0, v1",
+    "example_desc": "Adds v1 to v0, stores result in v0."
   },
   {
     "opcode": "B1",
@@ -2310,8 +2310,8 @@
     "short_desc": "Perform the identified binary operation on the two source registers, storing the result in the first source register.",
     "long_desc": "Subtracts the int value in vB from the int value in vA and stores the result in vA.",
     "note": "",
-    "example": "",
-    "example_desc": ""
+    "example": "B110 - sub-int/2addr v0, v1",
+    "example_desc": "Subtracts v1 from v0, stores result in v0."
   },
   {
     "opcode": "B2",
@@ -2323,8 +2323,8 @@
     "short_desc": "Perform the identified binary operation on the two source registers, storing the result in the first source register.",
     "long_desc": "Multiplies the int value in vA by the int value in vB and stores the result in vA.",
     "note": "",
-    "example": "",
-    "example_desc": ""
+    "example": "B210 - mul-int/2addr v0, v1",
+    "example_desc": "Multiplies v0 by v1, stores result in v0."
   },
   {
     "opcode": "B3",
@@ -2336,8 +2336,8 @@
     "short_desc": "Perform the identified binary operation on the two source registers, storing the result in the first source register.",
     "long_desc": "Divides the int value in vA by the int value in vB and stores the result in vA.",
     "note": "",
-    "example": "",
-    "example_desc": ""
+    "example": "B310 - div-int/2addr v0, v1",
+    "example_desc": "Divides v0 by v1, stores result in v0."
   },
   {
     "opcode": "B4",
@@ -2349,8 +2349,8 @@
     "short_desc": "Perform the identified binary operation on the two source registers, storing the result in the first source register.",
     "long_desc": "Calculates the remainder of the division of the int value in vA by the int value in vB and stores the result in vA.",
     "note": "",
-    "example": "",
-    "example_desc": ""
+    "example": "B410 - rem-int/2addr v0, v1",
+    "example_desc": "Computes remainder of v0 divided by v1, stores result in v0."
   },
   {
     "opcode": "B5",
@@ -2362,8 +2362,8 @@
     "short_desc": "Perform the identified binary operation on the two source registers, storing the result in the first source register.",
     "long_desc": "Performs a bitwise AND operation on the int value in vA and the int value in vB and stores the result in vA.",
     "note": "",
-    "example": "",
-    "example_desc": ""
+    "example": "B510 - and-int/2addr v0, v1",
+    "example_desc": "Performs bitwise AND on v0 and v1, stores result in v0."
   },
   {
     "opcode": "B6",
@@ -2375,8 +2375,8 @@
     "short_desc": "Perform the identified binary operation on the two source registers, storing the result in the first source register.",
     "long_desc": "Performs a bitwise OR operation on the int value in vA and the int value in vB and stores the result in vA.",
     "note": "",
-    "example": "",
-    "example_desc": ""
+    "example": "B610 - or-int/2addr v0, v1",
+    "example_desc": "Performs bitwise OR on v0 and v1, stores result in v0."
   },
   {
     "opcode": "B7",
@@ -2388,8 +2388,8 @@
     "short_desc": "Perform the identified binary operation on the two source registers, storing the result in the first source register.",
     "long_desc": "Performs a bitwise XOR operation on the int value in vA and the int value in vB and stores the result in vA.",
     "note": "",
-    "example": "",
-    "example_desc": ""
+    "example": "B710 - xor-int/2addr v0, v1",
+    "example_desc": "Performs bitwise XOR on v0 and v1, stores result in v0."
   },
   {
     "opcode": "B8",
@@ -2401,8 +2401,8 @@
     "short_desc": "Perform the identified binary operation on the two source registers, storing the result in the first source register.",
     "long_desc": "Shifts the int value in vA left by the number of bits specified in vB and stores the result in vA.",
     "note": "",
-    "example": "",
-    "example_desc": ""
+    "example": "B810 - shl-int/2addr v0, v1",
+    "example_desc": "Shifts v0 left by v1 bits, stores result in v0."
   },
   {
     "opcode": "B9",
@@ -2414,8 +2414,8 @@
     "short_desc": "Perform the identified binary operation on the two source registers, storing the result in the first source register.",
     "long_desc": "Shifts the int value in vA right by the number of bits specified in vB and stores the result in vA.",
     "note": "",
-    "example": "",
-    "example_desc": ""
+    "example": "B910 - shr-int/2addr v0, v1",
+    "example_desc": "Shifts v0 right by v1 bits, stores result in v0."
   },
   {
     "opcode": "BA",
@@ -2427,8 +2427,8 @@
     "short_desc": "Perform the identified binary operation on the two source registers, storing the result in the first source register.",
     "long_desc": "Performs an unsigned right shift on the int value in vA by the number of bits specified in vB and stores the result in vA.",
     "note": "",
-    "example": "",
-    "example_desc": ""
+    "example": "BA10 - ushr-int/2addr v0, v1",
+    "example_desc": "Unsigned shifts v0 right by v1 bits, stores result in v0."
   },
   {
     "opcode": "BB",
@@ -2440,8 +2440,8 @@
     "short_desc": "Perform the identified binary operation on the two source registers, storing the result in the first source register.",
     "long_desc": "Adds the long value in vB,vB+1 to the long value in vA,vA+1 and stores the result in vA,vA+1.",
     "note": "",
-    "example": "",
-    "example_desc": ""
+    "example": "BB10 - add-long/2addr v0, v1",
+    "example_desc": "Adds (v1,v2) to (v0,v1), stores result in (v0,v1)."
   },
   {
     "opcode": "BC",
@@ -2453,8 +2453,8 @@
     "short_desc": "Perform the identified binary operation on the two source registers, storing the result in the first source register.",
     "long_desc": "Subtracts the long value in vB,vB+1 from the long value in vA,vA+1 and stores the result in vA,vA+1.",
     "note": "",
-    "example": "",
-    "example_desc": ""
+    "example": "BC10 - sub-long/2addr v0, v1",
+    "example_desc": "Subtracts (v1,v2) from (v0,v1), stores result in (v0,v1)."
   },
   {
     "opcode": "BD",
@@ -2466,8 +2466,8 @@
     "short_desc": "Perform the identified binary operation on the two source registers, storing the result in the first source register.",
     "long_desc": "Multiplies the long value in vA,vA+1 by the long value in vB,vB+1 and stores the result in vA,vA+1.",
     "note": "",
-    "example": "",
-    "example_desc": ""
+    "example": "BD10 - mul-long/2addr v0, v1",
+    "example_desc": "Multiplies (v0,v1) by (v1,v2), stores result in (v0,v1)."
   },
   {
     "opcode": "BE",
@@ -2479,8 +2479,8 @@
     "short_desc": "Perform the identified binary operation on the two source registers, storing the result in the first source register.",
     "long_desc": "Divides the long value in vA,vA+1 by the long value in vB,vB+1 and stores the result in vA,vA+1.",
     "note": "",
-    "example": "",
-    "example_desc": ""
+    "example": "BE10 - div-long/2addr v0, v1",
+    "example_desc": "Divides (v0,v1) by (v1,v2), stores result in (v0,v1)."
   },
   {
     "opcode": "BF",
@@ -2492,8 +2492,8 @@
     "short_desc": "Perform the identified binary operation on the two source registers, storing the result in the first source register.",
     "long_desc": "Calculates the remainder of the division of the long value in vA,vA+1 by the long value in vB,vB+1 and stores the result in vA,vA+1.",
     "note": "",
-    "example": "",
-    "example_desc": ""
+    "example": "BF10 - rem-long/2addr v0, v1",
+    "example_desc": "Computes remainder of (v0,v1) divided by (v1,v2), stores result in (v0,v1)."
   },
   {
     "opcode": "C0",
@@ -2505,8 +2505,8 @@
     "short_desc": "Perform the identified binary operation on the two source registers, storing the result in the first source register.",
     "long_desc": "Performs a bitwise AND operation on the long value in vA,vA+1 and the long value in vB,vB+1 and stores the result in vA,vA+1.",
     "note": "",
-    "example": "",
-    "example_desc": ""
+    "example": "C010 - and-long/2addr v0, v1",
+    "example_desc": "Performs bitwise AND on (v0,v1) and (v1,v2), stores result in (v0,v1)."
   },
   {
     "opcode": "C1",
@@ -2518,8 +2518,8 @@
     "short_desc": "Perform the identified binary operation on the two source registers, storing the result in the first source register.",
     "long_desc": "Performs a bitwise OR operation on the long value in vA,vA+1 and the long value in vB,vB+1 and stores the result in vA,vA+1.",
     "note": "",
-    "example": "",
-    "example_desc": ""
+    "example": "C110 - or-long/2addr v0, v1",
+    "example_desc": "Performs bitwise OR on (v0,v1) and (v1,v2), stores result in (v0,v1)."
   },
   {
     "opcode": "C2",
@@ -2531,8 +2531,8 @@
     "short_desc": "Perform the identified binary operation on the two source registers, storing the result in the first source register.",
     "long_desc": "Performs a bitwise XOR operation on the long value in vA,vA+1 and the long value in vB,vB+1 and stores the result in vA,vA+1.",
     "note": "",
-    "example": "",
-    "example_desc": ""
+    "example": "C210 - xor-long/2addr v0, v1",
+    "example_desc": "Performs bitwise XOR on (v0,v1) and (v1,v2), stores result in (v0,v1)."
   },
   {
     "opcode": "C3",
@@ -2544,8 +2544,8 @@
     "short_desc": "Perform the identified binary operation on the two source registers, storing the result in the first source register.",
     "long_desc": "Shifts the long value in vA,vA+1 left by the number of bits specified in vB and stores the result in vA.",
     "note": "",
-    "example": "",
-    "example_desc": ""
+    "example": "C310 - shl-long/2addr v0, v1",
+    "example_desc": "Shifts (v0,v1) left by v2 bits, stores result in (v0,v1)."
   },
   {
     "opcode": "C4",
@@ -2557,8 +2557,8 @@
     "short_desc": "Perform the identified binary operation on the two source registers, storing the result in the first source register.",
     "long_desc": "Shifts the long value in vA,vA+1 right by the number of bits specified in vB and stores the result in vA.",
     "note": "",
-    "example": "",
-    "example_desc": ""
+    "example": "C410 - shr-long/2addr v0, v1",
+    "example_desc": "Shifts (v0,v1) right by v2 bits, stores result in (v0,v1)."
   },
   {
     "opcode": "C5",
@@ -2570,8 +2570,8 @@
     "short_desc": "Perform the identified binary operation on the two source registers, storing the result in the first source register.",
     "long_desc": "Performs an unsigned right shift on the long value in vA,vA+1 by the number of bits specified in vB and stores the result in vA.",
     "note": "",
-    "example": "",
-    "example_desc": ""
+    "example": "C510 - ushr-long/2addr v0, v1",
+    "example_desc": "Unsigned shifts (v0,v1) right by v2 bits, stores result in (v0,v1)."
   },
   {
     "opcode": "C6",
@@ -2583,8 +2583,8 @@
     "short_desc": "Perform the identified binary operation on the two source registers, storing the result in the first source register.",
     "long_desc": "Adds the float value in vB to the float value in vA and stores the result in vA.",
     "note": "",
-    "example": "",
-    "example_desc": ""
+    "example": "C610 - add-float/2addr v0, v1",
+    "example_desc": "Adds v1 to v0, stores result in v0."
   },
   {
     "opcode": "C7",
@@ -2596,8 +2596,8 @@
     "short_desc": "Perform the identified binary operation on the two source registers, storing the result in the first source register.",
     "long_desc": "Subtracts the float value in vB from the float value in vA and stores the result in vA.",
     "note": "",
-    "example": "",
-    "example_desc": ""
+    "example": "C710 - sub-float/2addr v0, v1",
+    "example_desc": "Subtracts v1 from v0, stores result in v0."
   },
   {
     "opcode": "C8",
@@ -2609,8 +2609,8 @@
     "short_desc": "Perform the identified binary operation on the two source registers, storing the result in the first source register.",
     "long_desc": "Multiplies the float value in vA by the float value in vB and stores the result in vA.",
     "note": "",
-    "example": "",
-    "example_desc": ""
+    "example": "C810 - mul-float/2addr v0, v1",
+    "example_desc": "Multiplies v0 by v1, stores result in v0."
   },
   {
     "opcode": "C9",
@@ -2622,8 +2622,8 @@
     "short_desc": "Perform the identified binary operation on the two source registers, storing the result in the first source register.",
     "long_desc": "Divides the float value in vA by the float value in vB and stores the result in vA.",
     "note": "",
-    "example": "",
-    "example_desc": ""
+    "example": "C910 - div-float/2addr v0, v1",
+    "example_desc": "Divides v0 by v1, stores result in v0."
   },
   {
     "opcode": "CA",
@@ -2635,8 +2635,8 @@
     "short_desc": "Perform the identified binary operation on the two source registers, storing the result in the first source register.",
     "long_desc": "Calculates the remainder of the division of the float value in vA by the float value in vB and stores the result in vA.",
     "note": "",
-    "example": "",
-    "example_desc": ""
+    "example": "CA10 - rem-float/2addr v0, v1",
+    "example_desc": "Computes remainder of v0 divided by v1, stores result in v0."
   },
   {
     "opcode": "CB",
@@ -2648,8 +2648,8 @@
     "short_desc": "Perform the identified binary operation on the two source registers, storing the result in the first source register.",
     "long_desc": "Adds the double value in vB,vB+1 to the double value in vA,vA+1 and stores the result in vA,vA+1.",
     "note": "",
-    "example": "",
-    "example_desc": ""
+    "example": "CB10 - add-double/2addr v0, v1",
+    "example_desc": "Adds (v1,v2) to (v0,v1), stores result in (v0,v1)."
   },
   {
     "opcode": "CC",
@@ -2661,8 +2661,8 @@
     "short_desc": "Perform the identified binary operation on the two source registers, storing the result in the first source register.",
     "long_desc": "Subtracts the double value in vB,vB+1 from the double value in vA,vA+1 and stores the result in vA,vA+1.",
     "note": "",
-    "example": "",
-    "example_desc": ""
+    "example": "CC10 - sub-double/2addr v0, v1",
+    "example_desc": "Subtracts (v1,v2) from (v0,v1), stores result in (v0,v1)."
   },
   {
     "opcode": "CD",
@@ -2674,8 +2674,8 @@
     "short_desc": "Perform the identified binary operation on the two source registers, storing the result in the first source register.",
     "long_desc": "Multiplies the double value in vA,vA+1 by the double value in vB,vB+1 and stores the result in vA,vA+1.",
     "note": "",
-    "example": "",
-    "example_desc": ""
+    "example": "CD10 - mul-double/2addr v0, v1",
+    "example_desc": "Multiplies (v0,v1) by (v1,v2), stores result in (v0,v1)."
   },
   {
     "opcode": "CE",
@@ -2687,8 +2687,8 @@
     "short_desc": "Perform the identified binary operation on the two source registers, storing the result in the first source register.",
     "long_desc": "Divides the double value in vA,vA+1 by the double value in vB,vB+1 and stores the result in vA,vA+1.",
     "note": "",
-    "example": "",
-    "example_desc": ""
+    "example": "CE10 - div-double/2addr v0, v1",
+    "example_desc": "Divides (v0,v1) by (v1,v2), stores result in (v0,v1)."
   },
   {
     "opcode": "CF",
@@ -2700,8 +2700,8 @@
     "short_desc": "Perform the identified binary operation on the two source registers, storing the result in the first source register.",
     "long_desc": "Calculates the remainder of the division of the double value in vA,vA+1 by the double value in vB,vB+1 and stores the result in vA,vA+1.",
     "note": "",
-    "example": "",
-    "example_desc": ""
+    "example": "CF10 - rem-double/2addr v0, v1",
+    "example_desc": "Computes remainder of (v0,v1) divided by (v1,v2), stores result in (v0,v1)."
   },
   {
     "opcode": "D0",
@@ -2713,21 +2713,21 @@
     "short_desc": "Perform the indicated binary op on the indicated register (first argument) and literal value (second argument), storing the result in the destination register.",
     "long_desc": "Adds the int value in vB to the literal value CCCC and stores the result in vA.",
     "note": "",
-    "example": "",
-    "example_desc": ""
+    "example": "D010 0001 - add-int/lit16 v0, v1, #+0x0001",
+    "example_desc": "Adds literal 0x0001 to v1, stores result in v0."
   },
   {
     "opcode": "D1",
     "name": "rsub-int",
     "format": "B|A|op CCCC",
     "format_id": "22s",
-    "syntax": "rsub-int/lit16 vA, vB, #+CCCC",
+    "syntax": "rsub-int vA, vB, #+CCCC",
     "args_info": "A: destination register (4 bits), B: source register (4 bits), C: signed int constant (16 bits)",
     "short_desc": "Perform the indicated binary op on the indicated register (first argument) and literal value (second argument), storing the result in the destination register.",
     "long_desc": "Subtracts the int value in vB from the literal value CCCC and stores the result in vA.",
     "note": "It does not have a suffix since this version is the main opcode of its family.",
-    "example": "",
-    "example_desc": ""
+    "example": "D110 0001 - rsub-int v0, v1, #+0x0001",
+    "example_desc": "Subtracts v1 from literal 0x0001 (reverse subtract), stores result in v0."
   },
   {
     "opcode": "D2",
@@ -2739,8 +2739,8 @@
     "short_desc": "Perform the indicated binary op on the indicated register (first argument) and literal value (second argument), storing the result in the destination register.",
     "long_desc": "Multiplies the int value in vB by the literal value CCCC and stores the result in vA.",
     "note": "",
-    "example": "",
-    "example_desc": ""
+    "example": "D210 0001 - mul-int/lit16 v0, v1, #+0x0001",
+    "example_desc": "Multiplies v1 by literal 0x0001, stores result in v0."
   },
   {
     "opcode": "D3",
@@ -2752,8 +2752,8 @@
     "short_desc": "Perform the indicated binary op on the indicated register (first argument) and literal value (second argument), storing the result in the destination register.",
     "long_desc": "Divides the int value in vB by the literal value CCCC and stores the result in vA.",
     "note": "",
-    "example": "",
-    "example_desc": ""
+    "example": "D310 0001 - div-int/lit16 v0, v1, #+0x0001",
+    "example_desc": "Divides v1 by literal 0x0001, stores result in v0."
   },
   {
     "opcode": "D4",
@@ -2765,8 +2765,8 @@
     "short_desc": "Perform the indicated binary op on the indicated register (first argument) and literal value (second argument), storing the result in the destination register.",
     "long_desc": "Calculates the remainder of the division of the int value in vB by the literal value CCCC and stores the result in vA.",
     "note": "",
-    "example": "",
-    "example_desc": ""
+    "example": "D410 0001 - rem-int/lit16 v0, v1, #+0x0001",
+    "example_desc": "Computes remainder of v1 divided by literal 0x0001, stores result in v0."
   },
   {
     "opcode": "D5",
@@ -2778,8 +2778,8 @@
     "short_desc": "Perform the indicated binary op on the indicated register (first argument) and literal value (second argument), storing the result in the destination register.",
     "long_desc": "Performs a bitwise AND operation on the int value in vB and the literal value CCCC and stores the result in vA.",
     "note": "",
-    "example": "",
-    "example_desc": ""
+    "example": "D510 0001 - and-int/lit16 v0, v1, #+0x0001",
+    "example_desc": "Performs bitwise AND on v1 and literal 0x0001, stores result in v0."
   },
   {
     "opcode": "D6",
@@ -2791,8 +2791,8 @@
     "short_desc": "Perform the indicated binary op on the indicated register (first argument) and literal value (second argument), storing the result in the destination register.",
     "long_desc": "Performs a bitwise OR operation on the int value in vB and the literal value CCCC and stores the result in vA.",
     "note": "",
-    "example": "",
-    "example_desc": ""
+    "example": "D610 0001 - or-int/lit16 v0, v1, #+0x0001",
+    "example_desc": "Performs bitwise OR on v1 and literal 0x0001, stores result in v0."
   },
   {
     "opcode": "D7",
@@ -2804,8 +2804,8 @@
     "short_desc": "Perform the indicated binary op on the indicated register (first argument) and literal value (second argument), storing the result in the destination register.",
     "long_desc": "Performs a bitwise XOR operation on the int value in vB and the literal value CCCC and stores the result in vA.",
     "note": "",
-    "example": "",
-    "example_desc": ""
+    "example": "D710 0001 - xor-int/lit16 v0, v1, #+0x0001",
+    "example_desc": "Performs bitwise XOR on v1 and literal 0x0001, stores result in v0."
   },
   {
     "opcode": "D8",
@@ -2817,8 +2817,8 @@
     "short_desc": "Perform the indicated binary op on the indicated register (first argument) and literal value (second argument), storing the result in the destination register.",
     "long_desc": "Adds the int value in vBB to the literal value CC and stores the result in vAA.",
     "note": "",
-    "example": "",
-    "example_desc": ""
+    "example": "D800 0101 - add-int/lit8 v0, v1, #+0x01",
+    "example_desc": "Adds literal 0x01 to v1, stores result in v0."
   },
   {
     "opcode": "D9",
@@ -2830,8 +2830,8 @@
     "short_desc": "Perform the indicated binary op on the indicated register (first argument) and literal value (second argument), storing the result in the destination register.",
     "long_desc": "Subtracts the int value in vBB from the literal value CC and stores the result in vAA.",
     "note": "See details on the semantics of rsub-int.",
-    "example": "",
-    "example_desc": ""
+    "example": "D900 0101 - rsub-int/lit8 v0, v1, #+0x01",
+    "example_desc": "Subtracts v1 from literal 0x01 (reverse subtract), stores result in v0."
   },
   {
     "opcode": "DA",
@@ -2843,8 +2843,8 @@
     "short_desc": "Perform the indicated binary op on the indicated register (first argument) and literal value (second argument), storing the result in the destination register.",
     "long_desc": "Multiplies the int value in vBB by the literal value CC and stores the result in vAA.",
     "note": "",
-    "example": "",
-    "example_desc": ""
+    "example": "DA00 0101 - mul-int/lit8 v0, v1, #+0x01",
+    "example_desc": "Multiplies v1 by literal 0x01, stores result in v0."
   },
   {
     "opcode": "DB",
@@ -2856,8 +2856,8 @@
     "short_desc": "Perform the indicated binary op on the indicated register (first argument) and literal value (second argument), storing the result in the destination register.",
     "long_desc": "Divides the int value in vBB by the literal value CC and stores the result in vAA.",
     "note": "",
-    "example": "",
-    "example_desc": ""
+    "example": "DB00 0101 - div-int/lit8 v0, v1, #+0x01",
+    "example_desc": "Divides v1 by literal 0x01, stores result in v0."
   },
   {
     "opcode": "DC",
@@ -2869,8 +2869,8 @@
     "short_desc": "Perform the indicated binary op on the indicated register (first argument) and literal value (second argument), storing the result in the destination register.",
     "long_desc": "Calculates the remainder of the division of the int value in vBB by the literal value CC and stores the result in vAA.",
     "note": "",
-    "example": "",
-    "example_desc": ""
+    "example": "DC00 0101 - rem-int/lit8 v0, v1, #+0x01",
+    "example_desc": "Computes remainder of v1 divided by literal 0x01, stores result in v0."
   },
   {
     "opcode": "DD",
@@ -2882,8 +2882,8 @@
     "short_desc": "Perform the indicated binary op on the indicated register (first argument) and literal value (second argument), storing the result in the destination register.",
     "long_desc": "Performs a bitwise AND operation on the int value in vBB and the literal value CC and stores the result in vAA.",
     "note": "",
-    "example": "",
-    "example_desc": ""
+    "example": "DD00 0101 - and-int/lit8 v0, v1, #+0x01",
+    "example_desc": "Performs bitwise AND on v1 and literal 0x01, stores result in v0."
   },
   {
     "opcode": "DE",
@@ -2895,8 +2895,8 @@
     "short_desc": "Perform the indicated binary op on the indicated register (first argument) and literal value (second argument), storing the result in the destination register.",
     "long_desc": "Performs a bitwise OR operation on the int value in vBB and the literal value CC and stores the result in vAA.",
     "note": "",
-    "example": "",
-    "example_desc": ""
+    "example": "DE00 0101 - or-int/lit8 v0, v1, #+0x01",
+    "example_desc": "Performs bitwise OR on v1 and literal 0x01, stores result in v0."
   },
   {
     "opcode": "DF",
@@ -2908,8 +2908,8 @@
     "short_desc": "Perform the indicated binary op on the indicated register (first argument) and literal value (second argument), storing the result in the destination register.",
     "long_desc": "Performs a bitwise XOR operation on the int value in vBB and the literal value CC and stores the result in vAA.",
     "note": "",
-    "example": "",
-    "example_desc": ""
+    "example": "DF00 0101 - xor-int/lit8 v0, v1, #+0x01",
+    "example_desc": "Performs bitwise XOR on v1 and literal 0x01, stores result in v0."
   },
   {
     "opcode": "E0",
@@ -2921,8 +2921,8 @@
     "short_desc": "Perform the indicated binary op on the indicated register (first argument) and literal value (second argument), storing the result in the destination register.",
     "long_desc": "Shifts the int value in vBB left by the number of bits specified by the literal value CC and stores the result in vAA.",
     "note": "",
-    "example": "",
-    "example_desc": ""
+    "example": "E000 0101 - shl-int/lit8 v0, v1, #+0x01",
+    "example_desc": "Shifts v1 left by literal 0x01 bits, stores result in v0."
   },
   {
     "opcode": "E1",
@@ -2934,8 +2934,8 @@
     "short_desc": "Perform the indicated binary op on the indicated register (first argument) and literal value (second argument), storing the result in the destination register.",
     "long_desc": "Shifts the int value in vBB right by the number of bits specified by the literal value CC and stores the result in vAA.",
     "note": "",
-    "example": "",
-    "example_desc": ""
+    "example": "E100 0101 - shr-int/lit8 v0, v1, #+0x01",
+    "example_desc": "Shifts v1 right by literal 0x01 bits, stores result in v0."
   },
   {
     "opcode": "E2",
@@ -2947,307 +2947,307 @@
     "short_desc": "Perform the indicated binary op on the indicated register (first argument) and literal value (second argument), storing the result in the destination register.",
     "long_desc": "Performs an unsigned right shift on the int value in vBB by the number of bits specified by the literal value CC and stores the result in vAA.",
     "note": "",
-    "example": "",
-    "example_desc": ""
+    "example": "E200 0101 - ushr-int/lit8 v0, v1, #+0x01",
+    "example_desc": "Unsigned shifts v1 right by literal 0x01 bits, stores result in v0."
   },
   {
     "opcode": "E3",
-    "name": "unused_E3",
-    "format": "\u00d8\u00d8|op",
-    "format_id": "10x",
-    "syntax": "unused_E3",
-    "args_info": "",
-    "short_desc": "Unused opcode.",
-    "long_desc": "This opcode is currently unused and reserved for future use.",
-    "note": "",
-    "example": "",
-    "example_desc": ""
+    "name": "iget-volatile",
+    "format": "B|A|op CCCC",
+    "format_id": "22c",
+    "syntax": "iget-volatile vA, vB, field@CCCC",
+    "args_info": "A: destination register (4 bits), B: object reference register (4 bits), C: field index (16 bits)",
+    "short_desc": "Get an instance field value with volatile semantics.",
+    "long_desc": "Retrieves the value of the instance field specified by field@CCCC from the object referenced by vB with volatile semantics and stores it in vA. Ensures visibility of changes across threads.",
+    "note": "Optimized opcode. Only present in ODEX (optimized DEX) files. Not valid in standard DEX files. Used in legacy Dalvik VM (Android 4.x and earlier).",
+    "example": "E340 0100 - iget-volatile v0, v4, field@0001",
+    "example_desc": "Retrieves the volatile instance field at index 0x0001 from the object in v4 and stores it in v0."
   },
   {
     "opcode": "E4",
-    "name": "unused_E4",
-    "format": "\u00d8\u00d8|op",
-    "format_id": "10x",
-    "syntax": "unused_E4",
-    "args_info": "",
-    "short_desc": "Unused opcode.",
-    "long_desc": "This opcode is currently unused and reserved for future use.",
-    "note": "",
-    "example": "",
-    "example_desc": ""
+    "name": "iput-volatile",
+    "format": "B|A|op CCCC",
+    "format_id": "22c",
+    "syntax": "iput-volatile vA, vB, field@CCCC",
+    "args_info": "A: source register (4 bits), B: object reference register (4 bits), C: field index (16 bits)",
+    "short_desc": "Store a value into an instance field with volatile semantics.",
+    "long_desc": "Stores the value from vA into the instance field specified by field@CCCC of the object referenced by vB with volatile semantics. Ensures immediate visibility across threads.",
+    "note": "Optimized opcode. Only present in ODEX (optimized DEX) files. Not valid in standard DEX files. Used in legacy Dalvik VM (Android 4.x and earlier).",
+    "example": "E440 0100 - iput-volatile v0, v4, field@0001",
+    "example_desc": "Stores the value from v0 into the volatile instance field at index 0x0001 of the object in v4."
   },
   {
     "opcode": "E5",
-    "name": "unused_E5",
-    "format": "\u00d8\u00d8|op",
-    "format_id": "10x",
-    "syntax": "unused_E5",
-    "args_info": "",
-    "short_desc": "Unused opcode.",
-    "long_desc": "This opcode is currently unused and reserved for future use.",
-    "note": "",
-    "example": "",
-    "example_desc": ""
+    "name": "sget-volatile",
+    "format": "AA|op BBBB",
+    "format_id": "21c",
+    "syntax": "sget-volatile vAA, field@BBBB",
+    "args_info": "A: destination register (8 bits), B: field index (16 bits)",
+    "short_desc": "Get a static field value with volatile semantics.",
+    "long_desc": "Retrieves the value of the static field specified by field@BBBB with volatile semantics and stores it in vAA. Ensures visibility of changes across threads.",
+    "note": "Optimized opcode. Only present in ODEX (optimized DEX) files. Not valid in standard DEX files. Used in legacy Dalvik VM (Android 4.x and earlier).",
+    "example": "E500 0100 - sget-volatile v0, field@0001",
+    "example_desc": "Retrieves the volatile static field at index 0x0001 and stores it in v0."
   },
   {
     "opcode": "E6",
-    "name": "unused_E6",
-    "format": "\u00d8\u00d8|op",
-    "format_id": "10x",
-    "syntax": "unused_E6",
-    "args_info": "",
-    "short_desc": "Unused opcode.",
-    "long_desc": "This opcode is currently unused and reserved for future use.",
-    "note": "",
-    "example": "",
-    "example_desc": ""
+    "name": "sput-volatile",
+    "format": "AA|op BBBB",
+    "format_id": "21c",
+    "syntax": "sput-volatile vAA, field@BBBB",
+    "args_info": "A: source register (8 bits), B: field index (16 bits)",
+    "short_desc": "Store a value into a static field with volatile semantics.",
+    "long_desc": "Stores the value from vAA into the static field specified by field@BBBB with volatile semantics. Ensures immediate visibility across threads.",
+    "note": "Optimized opcode. Only present in ODEX (optimized DEX) files. Not valid in standard DEX files. Used in legacy Dalvik VM (Android 4.x and earlier).",
+    "example": "E600 0100 - sput-volatile v0, field@0001",
+    "example_desc": "Stores the value from v0 into the volatile static field at index 0x0001."
   },
   {
     "opcode": "E7",
-    "name": "unused_E7",
-    "format": "\u00d8\u00d8|op",
-    "format_id": "10x",
-    "syntax": "unused_E7",
-    "args_info": "",
-    "short_desc": "Unused opcode.",
-    "long_desc": "This opcode is currently unused and reserved for future use.",
-    "note": "",
-    "example": "",
-    "example_desc": ""
+    "name": "iget-object-volatile",
+    "format": "B|A|op CCCC",
+    "format_id": "22c",
+    "syntax": "iget-object-volatile vA, vB, field@CCCC",
+    "args_info": "A: destination register (4 bits), B: object reference register (4 bits), C: field index (16 bits)",
+    "short_desc": "Get an object instance field value with volatile semantics.",
+    "long_desc": "Retrieves the object reference of the instance field specified by field@CCCC from the object referenced by vB with volatile semantics and stores it in vA.",
+    "note": "Optimized opcode. Only present in ODEX (optimized DEX) files. Not valid in standard DEX files. Used in legacy Dalvik VM (Android 4.x and earlier).",
+    "example": "E740 0100 - iget-object-volatile v0, v4, field@0001",
+    "example_desc": "Retrieves the volatile object instance field at index 0x0001 from the object in v4 and stores the reference in v0."
   },
   {
     "opcode": "E8",
-    "name": "unused_E8",
-    "format": "\u00d8\u00d8|op",
-    "format_id": "10x",
-    "syntax": "unused_E8",
-    "args_info": "",
-    "short_desc": "Unused opcode.",
-    "long_desc": "This opcode is currently unused and reserved for future use.",
-    "note": "",
-    "example": "",
-    "example_desc": ""
+    "name": "iget-wide-volatile",
+    "format": "B|A|op CCCC",
+    "format_id": "22c",
+    "syntax": "iget-wide-volatile vA, vB, field@CCCC",
+    "args_info": "A: destination register pair (4 bits), B: object reference register (4 bits), C: field index (16 bits)",
+    "short_desc": "Get a wide (64-bit) instance field value with volatile semantics.",
+    "long_desc": "Retrieves the long or double value of the instance field specified by field@CCCC from the object referenced by vB with volatile semantics and stores it in vA,vA+1.",
+    "note": "Optimized opcode. Only present in ODEX (optimized DEX) files. Not valid in standard DEX files. Used in legacy Dalvik VM (Android 4.x and earlier).",
+    "example": "E840 0100 - iget-wide-volatile v0, v4, field@0001",
+    "example_desc": "Retrieves the volatile wide instance field at index 0x0001 from the object in v4 and stores it in v0,v1."
   },
   {
     "opcode": "E9",
-    "name": "unused_E9",
-    "format": "\u00d8\u00d8|op",
-    "format_id": "10x",
-    "syntax": "unused_E9",
-    "args_info": "",
-    "short_desc": "Unused opcode.",
-    "long_desc": "This opcode is currently unused and reserved for future use.",
-    "note": "",
-    "example": "",
-    "example_desc": ""
+    "name": "iput-wide-volatile",
+    "format": "B|A|op CCCC",
+    "format_id": "22c",
+    "syntax": "iput-wide-volatile vA, vB, field@CCCC",
+    "args_info": "A: source register pair (4 bits), B: object reference register (4 bits), C: field index (16 bits)",
+    "short_desc": "Store a wide (64-bit) value into an instance field with volatile semantics.",
+    "long_desc": "Stores the long or double value from vA,vA+1 into the instance field specified by field@CCCC of the object referenced by vB with volatile semantics.",
+    "note": "Optimized opcode. Only present in ODEX (optimized DEX) files. Not valid in standard DEX files. Used in legacy Dalvik VM (Android 4.x and earlier).",
+    "example": "E940 0100 - iput-wide-volatile v0, v4, field@0001",
+    "example_desc": "Stores the wide value from v0,v1 into the volatile instance field at index 0x0001 of the object in v4."
   },
   {
     "opcode": "EA",
-    "name": "unused_EA",
-    "format": "\u00d8\u00d8|op",
-    "format_id": "10x",
-    "syntax": "unused_EA",
-    "args_info": "",
-    "short_desc": "Unused opcode.",
-    "long_desc": "This opcode is currently unused and reserved for future use.",
-    "note": "",
-    "example": "",
-    "example_desc": ""
+    "name": "sget-wide-volatile",
+    "format": "AA|op BBBB",
+    "format_id": "21c",
+    "syntax": "sget-wide-volatile vAA, field@BBBB",
+    "args_info": "A: destination register pair (8 bits), B: field index (16 bits)",
+    "short_desc": "Get a wide (64-bit) static field value with volatile semantics.",
+    "long_desc": "Retrieves the long or double value of the static field specified by field@BBBB with volatile semantics and stores it in vAA,vAA+1.",
+    "note": "Optimized opcode. Only present in ODEX (optimized DEX) files. Not valid in standard DEX files. Used in legacy Dalvik VM (Android 4.x and earlier).",
+    "example": "EA00 0100 - sget-wide-volatile v0, field@0001",
+    "example_desc": "Retrieves the volatile wide static field at index 0x0001 and stores it in v0,v1."
   },
   {
     "opcode": "EB",
-    "name": "unused_EB",
-    "format": "\u00d8\u00d8|op",
-    "format_id": "10x",
-    "syntax": "unused_EB",
-    "args_info": "",
-    "short_desc": "Unused opcode.",
-    "long_desc": "This opcode is currently unused and reserved for future use.",
-    "note": "",
-    "example": "",
-    "example_desc": ""
+    "name": "sput-wide-volatile",
+    "format": "AA|op BBBB",
+    "format_id": "21c",
+    "syntax": "sput-wide-volatile vAA, field@BBBB",
+    "args_info": "A: source register pair (8 bits), B: field index (16 bits)",
+    "short_desc": "Store a wide (64-bit) value into a static field with volatile semantics.",
+    "long_desc": "Stores the long or double value from vAA,vAA+1 into the static field specified by field@BBBB with volatile semantics.",
+    "note": "Optimized opcode. Only present in ODEX (optimized DEX) files. Not valid in standard DEX files. Used in legacy Dalvik VM (Android 4.x and earlier).",
+    "example": "EB00 0100 - sput-wide-volatile v0, field@0001",
+    "example_desc": "Stores the wide value from v0,v1 into the volatile static field at index 0x0001."
   },
   {
     "opcode": "EC",
-    "name": "unused_EC",
+    "name": "breakpoint",
     "format": "\u00d8\u00d8|op",
     "format_id": "10x",
-    "syntax": "unused_EC",
+    "syntax": "breakpoint",
     "args_info": "",
-    "short_desc": "Unused opcode.",
-    "long_desc": "This opcode is currently unused and reserved for future use.",
-    "note": "",
-    "example": "",
-    "example_desc": ""
+    "short_desc": "Debug breakpoint instruction.",
+    "long_desc": "Triggers a breakpoint for debugging purposes. Halts execution and transfers control to the debugger.",
+    "note": "Debug opcode. Used by the Dalvik VM debugger. Not valid in standard DEX files.",
+    "example": "EC00 - breakpoint",
+    "example_desc": "Triggers a debug breakpoint."
   },
   {
     "opcode": "ED",
-    "name": "unused_ED",
-    "format": "\u00d8\u00d8|op",
-    "format_id": "10x",
-    "syntax": "unused_ED",
-    "args_info": "",
-    "short_desc": "Unused opcode.",
-    "long_desc": "This opcode is currently unused and reserved for future use.",
-    "note": "",
-    "example": "",
-    "example_desc": ""
+    "name": "throw-verification-error",
+    "format": "B|A|op",
+    "format_id": "20bc",
+    "syntax": "throw-verification-error vA, kind@BBBB",
+    "args_info": "A: register (4 bits), B: verification error kind index (16 bits)",
+    "short_desc": "Throw a verification error.",
+    "long_desc": "Throws a verification error of the kind specified by kind@BBBB. Used internally by the Dalvik VM during bytecode verification.",
+    "note": "Debug/verification opcode. Used internally by the Dalvik VM. Not valid in standard DEX files.",
+    "example": "ED00 0100 - throw-verification-error v0, kind@0001",
+    "example_desc": "Throws a verification error of kind at index 0x0001."
   },
   {
     "opcode": "EE",
-    "name": "unused_EE",
-    "format": "\u00d8\u00d8|op",
-    "format_id": "10x",
-    "syntax": "unused_EE",
-    "args_info": "",
-    "short_desc": "Unused opcode.",
-    "long_desc": "This opcode is currently unused and reserved for future use.",
-    "note": "",
-    "example": "",
-    "example_desc": ""
+    "name": "execute-inline",
+    "format": "A|G|op BBBB F|E|D|C",
+    "format_id": "35mi",
+    "syntax": "execute-inline {vC, vD, vE, vF, vG}, inline@BBBB",
+    "args_info": "A: argument word count (4 bits), B: inline method index (16 bits), C..G: argument registers (4 bits each)",
+    "short_desc": "Execute an inline method.",
+    "long_desc": "Executes the inline method specified by inline@BBBB with arguments from the specified registers. Used for optimized method inlining in ODEX files.",
+    "note": "Optimized opcode. Only present in ODEX (optimized DEX) files. Not valid in standard DEX files. Used in legacy Dalvik VM (Android 4.x and earlier).",
+    "example": "EE54 0100 2100 - execute-inline {v4, v1, v2}, inline@0001",
+    "example_desc": "Executes the inline method at index 0x0001 with arguments from v4, v1, v2."
   },
   {
     "opcode": "EF",
-    "name": "unused_EF",
-    "format": "\u00d8\u00d8|op",
-    "format_id": "10x",
-    "syntax": "unused_EF",
-    "args_info": "",
-    "short_desc": "Unused opcode.",
-    "long_desc": "This opcode is currently unused and reserved for future use.",
-    "note": "",
-    "example": "",
-    "example_desc": ""
+    "name": "execute-inline/range",
+    "format": "AA|op BBBB CCCC",
+    "format_id": "3rmi",
+    "syntax": "execute-inline/range {vCCCC .. vNNNN}, inline@BBBB",
+    "args_info": "A: argument word count (8 bits), B: inline method index (16 bits), C: first argument register (16 bits), N = A + C - 1",
+    "short_desc": "Execute an inline method with a range of registers.",
+    "long_desc": "Executes the inline method specified by inline@BBBB with arguments from the specified range of registers. Used for optimized method inlining in ODEX files.",
+    "note": "Optimized opcode. Only present in ODEX (optimized DEX) files. Not valid in standard DEX files. Used in legacy Dalvik VM (Android 4.x and earlier).",
+    "example": "EF03 0100 0000 - execute-inline/range {v0 .. v2}, inline@0001",
+    "example_desc": "Executes the inline method at index 0x0001 with arguments from registers v0 through v2."
   },
   {
     "opcode": "F0",
-    "name": "unused_F0",
-    "format": "\u00d8\u00d8|op",
-    "format_id": "10x",
-    "syntax": "unused_F0",
-    "args_info": "",
-    "short_desc": "Unused opcode.",
-    "long_desc": "This opcode is currently unused and reserved for future use.",
-    "note": "",
-    "example": "",
-    "example_desc": ""
+    "name": "invoke-object-init/range",
+    "format": "AA|op BBBB CCCC",
+    "format_id": "3rc",
+    "syntax": "invoke-object-init/range {vCCCC .. vNNNN}, meth@BBBB",
+    "args_info": "A: argument word count (8 bits), B: method index (16 bits), C: first argument register (16 bits), N = A + C - 1",
+    "short_desc": "Invoke an object initializer with a range of registers.",
+    "long_desc": "Invokes the object initializer method specified by meth@BBBB with arguments from the specified range of registers. Optimized version for constructor calls in ODEX files.",
+    "note": "Optimized opcode. Only present in ODEX (optimized DEX) files. Not valid in standard DEX files. Used in legacy Dalvik VM (Android 4.x and earlier).",
+    "example": "F001 0100 0000 - invoke-object-init/range {v0}, meth@0001",
+    "example_desc": "Invokes the object initializer at method index 0x0001 with the object in v0."
   },
   {
     "opcode": "F1",
-    "name": "unused_F1",
+    "name": "return-void-barrier",
     "format": "\u00d8\u00d8|op",
     "format_id": "10x",
-    "syntax": "unused_F1",
+    "syntax": "return-void-barrier",
     "args_info": "",
-    "short_desc": "Unused opcode.",
-    "long_desc": "This opcode is currently unused and reserved for future use.",
-    "note": "",
-    "example": "",
-    "example_desc": ""
+    "short_desc": "Return from a void method with a memory barrier.",
+    "long_desc": "Returns from a void method while ensuring a memory barrier. Used in constructors to prevent certain optimizations that could cause issues with object initialization.",
+    "note": "Optimized opcode. Only present in ODEX (optimized DEX) files. Not valid in standard DEX files. Used in legacy Dalvik VM (Android 4.x and earlier).",
+    "example": "F100 - return-void-barrier",
+    "example_desc": "Returns from a void method with a memory barrier."
   },
   {
     "opcode": "F2",
-    "name": "unused_F2",
-    "format": "\u00d8\u00d8|op",
-    "format_id": "10x",
-    "syntax": "unused_F2",
-    "args_info": "",
-    "short_desc": "Unused opcode.",
-    "long_desc": "This opcode is currently unused and reserved for future use.",
-    "note": "",
-    "example": "",
-    "example_desc": ""
+    "name": "iget-quick",
+    "format": "B|A|op CCCC",
+    "format_id": "22cs",
+    "syntax": "iget-quick vA, vB, fieldoff@CCCC",
+    "args_info": "A: destination register (4 bits), B: object reference register (4 bits), C: field offset (16 bits)",
+    "short_desc": "Get an instance field value using a quick offset.",
+    "long_desc": "Retrieves the value of the instance field at offset fieldoff@CCCC from the object referenced by vB and stores it in vA. Uses a direct field offset instead of a field index for faster access.",
+    "note": "Optimized opcode. Only present in ODEX (optimized DEX) files. Not valid in standard DEX files. Used in legacy Dalvik VM (Android 4.x and earlier).",
+    "example": "F240 0400 - iget-quick v0, v4, fieldoff@0004",
+    "example_desc": "Retrieves the instance field at offset 0x0004 from the object in v4 and stores it in v0."
   },
   {
     "opcode": "F3",
-    "name": "unused_F3",
-    "format": "\u00d8\u00d8|op",
-    "format_id": "10x",
-    "syntax": "unused_F3",
-    "args_info": "",
-    "short_desc": "Unused opcode.",
-    "long_desc": "This opcode is currently unused and reserved for future use.",
-    "note": "",
-    "example": "",
-    "example_desc": ""
+    "name": "iget-wide-quick",
+    "format": "B|A|op CCCC",
+    "format_id": "22cs",
+    "syntax": "iget-wide-quick vA, vB, fieldoff@CCCC",
+    "args_info": "A: destination register pair (4 bits), B: object reference register (4 bits), C: field offset (16 bits)",
+    "short_desc": "Get a wide (64-bit) instance field value using a quick offset.",
+    "long_desc": "Retrieves the long or double value of the instance field at offset fieldoff@CCCC from the object referenced by vB and stores it in vA,vA+1. Uses a direct field offset for faster access.",
+    "note": "Optimized opcode. Only present in ODEX (optimized DEX) files. Not valid in standard DEX files. Used in legacy Dalvik VM (Android 4.x and earlier).",
+    "example": "F340 0400 - iget-wide-quick v0, v4, fieldoff@0004",
+    "example_desc": "Retrieves the wide instance field at offset 0x0004 from the object in v4 and stores it in v0,v1."
   },
   {
     "opcode": "F4",
-    "name": "unused_F4",
-    "format": "\u00d8\u00d8|op",
-    "format_id": "10x",
-    "syntax": "unused_F4",
-    "args_info": "",
-    "short_desc": "Unused opcode.",
-    "long_desc": "This opcode is currently unused and reserved for future use.",
-    "note": "",
-    "example": "",
-    "example_desc": ""
+    "name": "iget-object-quick",
+    "format": "B|A|op CCCC",
+    "format_id": "22cs",
+    "syntax": "iget-object-quick vA, vB, fieldoff@CCCC",
+    "args_info": "A: destination register (4 bits), B: object reference register (4 bits), C: field offset (16 bits)",
+    "short_desc": "Get an object instance field value using a quick offset.",
+    "long_desc": "Retrieves the object reference of the instance field at offset fieldoff@CCCC from the object referenced by vB and stores it in vA. Uses a direct field offset for faster access.",
+    "note": "Optimized opcode. Only present in ODEX (optimized DEX) files. Not valid in standard DEX files. Used in legacy Dalvik VM (Android 4.x and earlier).",
+    "example": "F440 0400 - iget-object-quick v0, v4, fieldoff@0004",
+    "example_desc": "Retrieves the object instance field at offset 0x0004 from the object in v4 and stores the reference in v0."
   },
   {
     "opcode": "F5",
-    "name": "unused_F5",
-    "format": "\u00d8\u00d8|op",
-    "format_id": "10x",
-    "syntax": "unused_F5",
-    "args_info": "",
-    "short_desc": "Unused opcode.",
-    "long_desc": "This opcode is currently unused and reserved for future use.",
-    "note": "",
-    "example": "",
-    "example_desc": ""
+    "name": "iput-quick",
+    "format": "B|A|op CCCC",
+    "format_id": "22cs",
+    "syntax": "iput-quick vA, vB, fieldoff@CCCC",
+    "args_info": "A: source register (4 bits), B: object reference register (4 bits), C: field offset (16 bits)",
+    "short_desc": "Store a value into an instance field using a quick offset.",
+    "long_desc": "Stores the value from vA into the instance field at offset fieldoff@CCCC of the object referenced by vB. Uses a direct field offset for faster access.",
+    "note": "Optimized opcode. Only present in ODEX (optimized DEX) files. Not valid in standard DEX files. Used in legacy Dalvik VM (Android 4.x and earlier).",
+    "example": "F540 0400 - iput-quick v0, v4, fieldoff@0004",
+    "example_desc": "Stores the value from v0 into the instance field at offset 0x0004 of the object in v4."
   },
   {
     "opcode": "F6",
-    "name": "unused_F6",
-    "format": "\u00d8\u00d8|op",
-    "format_id": "10x",
-    "syntax": "unused_F6",
-    "args_info": "",
-    "short_desc": "Unused opcode.",
-    "long_desc": "This opcode is currently unused and reserved for future use.",
-    "note": "",
-    "example": "",
-    "example_desc": ""
+    "name": "iput-wide-quick",
+    "format": "B|A|op CCCC",
+    "format_id": "22cs",
+    "syntax": "iput-wide-quick vA, vB, fieldoff@CCCC",
+    "args_info": "A: source register pair (4 bits), B: object reference register (4 bits), C: field offset (16 bits)",
+    "short_desc": "Store a wide (64-bit) value into an instance field using a quick offset.",
+    "long_desc": "Stores the long or double value from vA,vA+1 into the instance field at offset fieldoff@CCCC of the object referenced by vB. Uses a direct field offset for faster access.",
+    "note": "Optimized opcode. Only present in ODEX (optimized DEX) files. Not valid in standard DEX files. Used in legacy Dalvik VM (Android 4.x and earlier).",
+    "example": "F640 0400 - iput-wide-quick v0, v4, fieldoff@0004",
+    "example_desc": "Stores the wide value from v0,v1 into the instance field at offset 0x0004 of the object in v4."
   },
   {
     "opcode": "F7",
-    "name": "unused_F7",
-    "format": "\u00d8\u00d8|op",
-    "format_id": "10x",
-    "syntax": "unused_F7",
-    "args_info": "",
-    "short_desc": "Unused opcode.",
-    "long_desc": "This opcode is currently unused and reserved for future use.",
-    "note": "",
-    "example": "",
-    "example_desc": ""
+    "name": "iput-object-quick",
+    "format": "B|A|op CCCC",
+    "format_id": "22cs",
+    "syntax": "iput-object-quick vA, vB, fieldoff@CCCC",
+    "args_info": "A: source register (4 bits), B: object reference register (4 bits), C: field offset (16 bits)",
+    "short_desc": "Store an object reference into an instance field using a quick offset.",
+    "long_desc": "Stores the object reference from vA into the instance field at offset fieldoff@CCCC of the object referenced by vB. Uses a direct field offset for faster access.",
+    "note": "Optimized opcode. Only present in ODEX (optimized DEX) files. Not valid in standard DEX files. Used in legacy Dalvik VM (Android 4.x and earlier).",
+    "example": "F740 0400 - iput-object-quick v0, v4, fieldoff@0004",
+    "example_desc": "Stores the object reference from v0 into the instance field at offset 0x0004 of the object in v4."
   },
   {
     "opcode": "F8",
-    "name": "unused_F8",
-    "format": "\u00d8\u00d8|op",
-    "format_id": "10x",
-    "syntax": "unused_F8",
-    "args_info": "",
-    "short_desc": "Unused opcode.",
-    "long_desc": "This opcode is currently unused and reserved for future use.",
-    "note": "",
-    "example": "",
-    "example_desc": ""
+    "name": "invoke-virtual-quick",
+    "format": "A|G|op BBBB F|E|D|C",
+    "format_id": "35ms",
+    "syntax": "invoke-virtual-quick {vC, vD, vE, vF, vG}, vtableoff@BBBB",
+    "args_info": "A: argument word count (4 bits), B: vtable offset (16 bits), C..G: argument registers (4 bits each)",
+    "short_desc": "Invoke a virtual method using a vtable offset.",
+    "long_desc": "Invokes the virtual method at vtable offset vtableoff@BBBB with arguments from the specified registers. Uses a direct vtable offset instead of a method index for faster dispatch.",
+    "note": "Optimized opcode. Only present in ODEX (optimized DEX) files. Not valid in standard DEX files. Used in legacy Dalvik VM (Android 4.x and earlier).",
+    "example": "F854 0200 2100 - invoke-virtual-quick {v4, v1, v2}, vtableoff@0002",
+    "example_desc": "Invokes the virtual method at vtable offset 0x0002 with arguments from v4, v1, v2."
   },
   {
     "opcode": "F9",
-    "name": "unused_F9",
-    "format": "\u00d8\u00d8|op",
-    "format_id": "10x",
-    "syntax": "unused_F9",
-    "args_info": "",
-    "short_desc": "Unused opcode.",
-    "long_desc": "This opcode is currently unused and reserved for future use.",
-    "note": "",
-    "example": "",
-    "example_desc": ""
+    "name": "invoke-virtual-quick/range",
+    "format": "AA|op BBBB CCCC",
+    "format_id": "3rms",
+    "syntax": "invoke-virtual-quick/range {vCCCC .. vNNNN}, vtableoff@BBBB",
+    "args_info": "A: argument word count (8 bits), B: vtable offset (16 bits), C: first argument register (16 bits), N = A + C - 1",
+    "short_desc": "Invoke a virtual method using a vtable offset with a range of registers.",
+    "long_desc": "Invokes the virtual method at vtable offset vtableoff@BBBB with arguments from the specified range of registers. Uses a direct vtable offset for faster dispatch.",
+    "note": "Optimized opcode. Only present in ODEX (optimized DEX) files. Not valid in standard DEX files. Used in legacy Dalvik VM (Android 4.x and earlier).",
+    "example": "F903 0200 0000 - invoke-virtual-quick/range {v0 .. v2}, vtableoff@0002",
+    "example_desc": "Invokes the virtual method at vtable offset 0x0002 with arguments from registers v0 through v2."
   },
   {
     "opcode": "FA",
@@ -3259,8 +3259,8 @@
     "short_desc": "Invoke the indicated signature polymorphic method.",
     "long_desc": "Invokes the signature polymorphic method specified by meth@BBBB with the arguments in registers vC, vD, vE, vF, and vG, according to the prototype specified by proto@HHHH. The method reference must be to a signature polymorphic method, such as `java.lang.invoke.MethodHandle.invoke` or `java.lang.invoke.MethodHandle.invokeExact`. The receiver must be an object supporting the signature polymorphic method being invoked.",
     "note": "Present in Dex files from version `038` onwards.",
-    "example": "",
-    "example_desc": ""
+    "example": "FA54 0300 1000 0400 - invoke-polymorphic {v0, v1}, meth@0003, proto@0004",
+    "example_desc": "Invokes the signature polymorphic method at meth@0003 with proto@0004."
   },
   {
     "opcode": "FB",
@@ -3272,8 +3272,8 @@
     "short_desc": "Invoke the indicated signature polymorphic method.",
     "long_desc": "Invokes the signature polymorphic method specified by meth@BBBB with the arguments in the range of registers from vCCCC to vNNNN, according to the prototype specified by proto@HHHH. The method reference must be to a signature polymorphic method. The receiver must be an object supporting the signature polymorphic method being invoked.",
     "note": "Present in Dex files from version `038` onwards.",
-    "example": "",
-    "example_desc": ""
+    "example": "FB02 0300 0000 0400 - invoke-polymorphic/range {v0 .. v1}, meth@0003, proto@0004",
+    "example_desc": "Invokes the signature polymorphic method at meth@0003 with proto@0004 using register range."
   },
   {
     "opcode": "FC",
@@ -3285,8 +3285,8 @@
     "short_desc": "Resolves and invokes the indicated call site.",
     "long_desc": "Resolves and invokes the call site specified by call_site@BBBB. This instruction executes in two phases: call site resolution and call site invocation. If the call site does not have an associated `java.lang.invoke.CallSite` instance, the bootstrap linker method is invoked. The bootstrap linker method returns a `java.lang.invoke.CallSite` instance, which is then associated with the call site. Call site invocation is made on the `java.lang.invoke.MethodHandle` target of the resolved `java.lang.invoke.CallSite` instance. The target is invoked as if executing `invoke-polymorphic`.",
     "note": "Present in Dex files from version `038` onwards.",
-    "example": "",
-    "example_desc": ""
+    "example": "FC54 0300 1000 - invoke-custom {v0, v1}, call_site@0003",
+    "example_desc": "Resolves and invokes the call site at call_site@0003 with arguments from v0, v1."
   },
   {
     "opcode": "FD",
@@ -3298,8 +3298,8 @@
     "short_desc": "Resolve and invoke a call site.",
     "long_desc": "Resolves and invokes the call site specified by call_site@BBBB with arguments in the range of registers from vCCCC to vNNNN. This instruction follows the same two-phase execution as `invoke-custom`: call site resolution and call site invocation.",
     "note": "Present in Dex files from version `038` onwards.",
-    "example": "",
-    "example_desc": ""
+    "example": "FD02 0300 0000 - invoke-custom/range {v0 .. v1}, call_site@0003",
+    "example_desc": "Resolves and invokes the call site at call_site@0003 with arguments from registers v0 through v1."
   },
   {
     "opcode": "FE",
@@ -3311,8 +3311,8 @@
     "short_desc": "Move a reference to the method handle into the specified register.",
     "long_desc": "Moves a reference to the method handle specified by method_handle@BBBB into vAA.",
     "note": "Present in Dex files from version `039` onwards.",
-    "example": "",
-    "example_desc": ""
+    "example": "FE00 0100 - const-method-handle v0, method_handle@0001",
+    "example_desc": "Moves the method handle reference at method_handle@0001 into v0."
   },
   {
     "opcode": "FF",
@@ -3324,7 +3324,7 @@
     "short_desc": "Move a reference to the method prototype into the specified register.",
     "long_desc": "Moves a reference to the method prototype specified by proto@BBBB into vAA.",
     "note": "Present in Dex files from version `039` onwards.",
-    "example": "",
-    "example_desc": ""
+    "example": "FF00 0100 - const-method-type v0, proto@0001",
+    "example_desc": "Moves the method prototype reference at proto@0001 into v0."
   }
 ]
